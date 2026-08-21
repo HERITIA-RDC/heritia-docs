@@ -74,7 +74,6 @@ Le contenu documentaire constitue donc la base invisible de l'expérience utilis
 HERITIA-DOCS suit une séparation fondamentale entre quatre niveaux :
 
 
-```text
 SOURCE
    │
    ▼
