@@ -48,7 +48,7 @@ L'objectif est de lui permettre de **partir à la découverte de son histoire**.
 
 Une information peut devenir :
 
-
+```
 - une découverte ;
 - une question ;
 - un indice ;
@@ -60,7 +60,7 @@ Une information peut devenir :
 - un quiz ;
 - une expédition ;
 - un élément de patrimoine à découvrir.
-
+```
 
 Le contenu documentaire constitue donc la base invisible de l'expérience utilisateur.
 
@@ -88,7 +88,7 @@ EXPÉRIENCE
 ## 1. Source
 
 La source est le document à partir duquel une information est obtenue.
-
+```
 Exemples :
 
 livre ;
@@ -100,13 +100,13 @@ recherche universitaire ;
 musée ;
 site institutionnel ;
 autre source fiable.
-
+```
 Une source doit toujours être identifiable.
 
 ## 2. Connaissance
 
 La connaissance correspond aux informations extraites et structurées à partir des sources.
-
+```
 Elle peut concerner :
 
 une période ;
@@ -122,7 +122,7 @@ un monument ;
 un objet ;
 une pratique culturelle ;
 etc.
-
+```
 Une connaissance ne doit pas être simplement copiée depuis une source.
 
 Elle doit être comprise, structurée, contextualisée et accompagnée de sa provenance.
@@ -165,7 +165,7 @@ Ces relations permettront progressivement de construire un véritable graphe de 
 Les connaissances et leurs relations alimentent ensuite les expériences proposées par HERITIA.
 
 Elles peuvent être utilisées dans :
-
+```
 les articles ;
 la chronologie ;
 les musées ;
@@ -178,13 +178,13 @@ la recherche intelligente ;
 le Gardien de la Mémoire ;
 les futures expériences éducatives et interactives.
 Le Gardien de la Mémoire
-
+```
 Le Gardien de la Mémoire est l'une des principales raisons pour lesquelles cette documentation doit être structurée correctement.
 
 Le Gardien ne doit pas simplement réciter des informations.
 
 Il doit pouvoir utiliser les connaissances documentées pour guider l'utilisateur à travers une histoire.
-
+```
 Par exemple :
 
 Découverte
@@ -218,7 +218,7 @@ Période
 Patrimoine
  ↓
 Nouvelle histoire
-
+```
 La documentation doit donc être suffisamment structurée pour permettre au Gardien de naviguer dans la mémoire plutôt que de simplement rechercher des paragraphes.
 
 Les sources ne définissent pas la mémoire
