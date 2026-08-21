@@ -73,7 +73,7 @@ Le contenu documentaire constitue donc la base invisible de l'expérience utilis
 
 HERITIA-DOCS suit une séparation fondamentale entre quatre niveaux :
 
-
+```
 SOURCE
    │
    ▼
@@ -84,7 +84,8 @@ RELATIONS
    │
    ▼
 EXPÉRIENCE
-1. Source
+```
+##1. Source
 
 La source est le document à partir duquel une information est obtenue.
 
@@ -102,7 +103,7 @@ autre source fiable.
 
 Une source doit toujours être identifiable.
 
-2. Connaissance
+##2. Connaissance
 
 La connaissance correspond aux informations extraites et structurées à partir des sources.
 
@@ -126,12 +127,12 @@ Une connaissance ne doit pas être simplement copiée depuis une source.
 
 Elle doit être comprise, structurée, contextualisée et accompagnée de sa provenance.
 
-3. Relations
+##3. Relations
 
 Les connaissances de HERITIA ne doivent pas rester isolées.
 
 Elles doivent pouvoir être reliées.
-
+```
 Par exemple :
 
 PERSONNAGE
@@ -157,8 +158,9 @@ Ou :
     └── provoque → CONSÉQUENCES
 
 Ces relations permettront progressivement de construire un véritable graphe de connaissances HERITIA.
+```
 
-4. Expérience
+##4. Expérience
 
 Les connaissances et leurs relations alimentent ensuite les expériences proposées par HERITIA.
 
@@ -232,18 +234,20 @@ Un article peut parler simultanément d'un personnage, d'un événement et d'un 
 Une archive peut apporter une information concernant plusieurs périodes.
 
 Nous ne devons donc pas organiser HERITIA uniquement selon les documents utilisés.
-
+```
 Par exemple, nous ne voulons pas construire :
 
 livre-1/
 livre-2/
 livre-3/
+```
 
 Nous voulons plutôt extraire les connaissances et les organiser selon les sujets auxquels elles appartiennent.
 
 La source reste néanmoins conservée comme référence afin de garantir la traçabilité.
 
-Architecture du repository
+#Architecture du repository
+```
 heritia-docs/
 │
 ├── README.md
@@ -300,6 +304,7 @@ heritia-docs/
     ├── heritage.md
     └── relationships.md
 00 — Guides
+```
 
 Le dossier 00-guides contient les règles communes à toute l'équipe.
 
@@ -318,7 +323,7 @@ Les documents de ce dossier constituent les règles de référence pour les cher
 Ces dossiers organisent principalement les connaissances selon les grandes périodes de l'histoire de la RDC et des territoires concernés.
 
 Ils permettent de conserver une progression historique cohérente.
-
+```
 Les périodes peuvent contenir des recherches concernant :
 
 des sociétés ;
@@ -331,6 +336,7 @@ des transformations politiques ;
 des transformations économiques ;
 des transformations sociales ;
 des transformations culturelles.
+```
 
 Une recherche peut couvrir plusieurs périodes.
 
@@ -338,10 +344,10 @@ Dans ce cas, elle ne doit pas être forcée dans une seule période.
 
 Les connaissances pertinentes doivent être réparties dans les sujets correspondants tout en conservant la source originale.
 
-10 — Grands événements
+#10 — Grands événements
 
 Ce dossier regroupe les événements suffisamment importants pour constituer des sujets historiques majeurs ou traverser plusieurs périodes.
-
+```
 Exemples possibles :
 
 10-grands-evenements/
@@ -349,15 +355,15 @@ Exemples possibles :
 ├── crises-politiques-majeures/
 ├── grands-conflits/
 └── grands-mouvements-sociaux/
-
+```
 Cette catégorie doit être utilisée lorsqu'un événement possède une importance particulière dans la mémoire collective et mérite d'être retrouvé indépendamment de sa période historique.
 
-11 — Thèmes transversaux
+#11 — Thèmes transversaux
 
 Certains sujets ne peuvent pas être correctement représentés par une seule période.
 
 Ils peuvent traverser plusieurs siècles ou plusieurs régions.
-
+```
 Exemples :
 
 langues ;
@@ -374,11 +380,11 @@ transmission des savoirs ;
 échanges culturels.
 
 Ces sujets doivent être regroupés dans 11-themes-transversaux.
-
-12 — Personnages
+```
+312 — Personnages
 
 Ce dossier permet de retrouver les personnes importantes pour la mémoire HERITIA.
-
+```
 Une personne peut être liée à :
 
 plusieurs périodes ;
@@ -386,15 +392,15 @@ plusieurs événements ;
 plusieurs lieux ;
 plusieurs organisations ;
 plusieurs sujets.
-
+```
 Les informations détaillées sur une personne peuvent être conservées ici lorsque celle-ci constitue un sujet autonome.
 
 Les références vers les recherches historiques concernées doivent être conservées.
 
-13 — Lieux et territoires
+#13 — Lieux et territoires
 
 Ce dossier regroupe les lieux importants pour la mémoire historique et culturelle.
-
+```
 Exemples :
 
 villes ;
@@ -409,9 +415,9 @@ lieux de mémoire ;
 paysages patrimoniaux.
 
 Un lieu peut être associé à plusieurs périodes et plusieurs événements.
-
-14 — Patrimoine
-
+```
+#14 — Patrimoine
+```
 Le patrimoine comprend notamment :
 
 Patrimoine matériel
@@ -435,11 +441,11 @@ artisanat ;
 connaissances traditionnelles.
 
 Le patrimoine doit être documenté avec son contexte historique et culturel.
-
-15 — Sources
+```
+#15 — Sources
 
 Ce dossier conserve la provenance documentaire.
-
+```
 15-sources/
 ├── livres/
 ├── articles/
@@ -448,7 +454,7 @@ Ce dossier conserve la provenance documentaire.
 ├── documents-officiels/
 ├── temoignages/
 └── sites-web/
-
+```
 Les sources ne constituent pas directement les connaissances finales de HERITIA.
 
 Elles servent de base documentaire et permettent de répondre à une question essentielle :
@@ -457,19 +463,19 @@ D'où vient cette information ?
 
 Chaque connaissance importante doit pouvoir être reliée à une ou plusieurs sources.
 
-16 — Index
+#16 — Index
 
 Le dossier 16-index sert à créer des points d'accès rapides aux connaissances.
 
 Il pourra progressivement contenir des index permettant de retrouver :
-
+```
 les personnes ;
 les lieux ;
 les événements ;
 les périodes ;
 le patrimoine ;
 les relations.
-
+```
 Les index ne remplacent pas les dossiers de connaissances.
 
 Ils servent à faciliter la navigation et la recherche.
@@ -477,7 +483,7 @@ Ils servent à faciliter la navigation et la recherche.
 Structure d'un sujet
 
 Chaque sujet de recherche important doit suivre une structure cohérente.
-
+```
 Exemple :
 
 royaume-du-kongo/
@@ -499,13 +505,13 @@ royaume-du-kongo/
 ├── media/
 ├── sources/
 └── verification/
-
+```
 Cette structure permet de séparer les différentes dimensions d'une connaissance.
 
 Elle permet également au contenu d'être utilisé progressivement par différentes parties de HERITIA.
 
 Le workflow documentaire
-
+```
 Le travail documentaire suit le processus suivant :
 
 1. SOURCE
@@ -525,18 +531,20 @@ Le travail documentaire suit le processus suivant :
 8. INTÉGRATION
    ↓
 9. EXPÉRIENCE
-1. Source
+```
+
+###1. Source
 
 Le chercheur sélectionne une ou plusieurs sources pertinentes.
 
-2. Recherche
+###2. Recherche
 
 La source est étudiée avec le modèle officiel de recherche HERITIA.
 
-3. Extraction
+###3. Extraction
 
 Les informations pertinentes sont extraites :
-
+```
 faits ;
 dates ;
 personnes ;
@@ -547,32 +555,33 @@ patrimoine ;
 témoignages ;
 informations pédagogiques ;
 etc.
-4. Structuration
+```
+###4. Structuration
 
 Les informations sont organisées selon le modèle HERITIA.
 
-5. Vérification
+###5. Vérification
 
 Les informations importantes doivent être vérifiées.
 
 Les contradictions, incertitudes et limites des sources doivent être conservées lorsqu'elles existent.
 
-6. Classification
+###6. Classification
 
 Les connaissances sont placées dans les dossiers appropriés.
 
-7. Relations
+###7. Relations
 
 Les connexions avec les autres connaissances sont identifiées.
 
-8. Intégration
+###8. Intégration
 
 Les documents sont envoyés dans le repository selon les règles de contribution du projet.
 
-9. Expérience
+###9. Expérience
 
 Les connaissances peuvent ensuite être utilisées pour construire :
-
+```
 des articles ;
 des expéditions ;
 des quiz ;
@@ -580,12 +589,14 @@ des cartes ;
 des parcours ;
 des expériences interactives ;
 des interventions du Gardien de la Mémoire.
+```
+
 Principe de provenance
 
 Aucune information importante ne doit perdre sa provenance.
 
 Lorsqu'une connaissance est extraite d'une source, nous devons pouvoir retrouver :
-
+```
 Connaissance
     ↓
 Source
@@ -595,11 +606,11 @@ Auteur
 Document
     ↓
 Référence
-
+```
 Lorsqu'une information provient de plusieurs sources, les différentes sources doivent être indiquées.
 
 La provenance est essentielle pour :
-
+```
 la fiabilité ;
 la vérification ;
 la recherche future ;
@@ -608,11 +619,11 @@ le travail scientifique ;
 les corrections ;
 l'évolution du système d'IA.
 Principe de prudence historique
-
+```
 HERITIA ne doit pas transformer une information incertaine en vérité absolue.
 
 Lorsqu'une source présente :
-
+```
 une hypothèse ;
 une interprétation ;
 une tradition orale ;
@@ -620,11 +631,12 @@ un témoignage ;
 une estimation ;
 une controverse ;
 une contradiction entre sources ;
+```
 
 cela doit être indiqué.
 
 La documentation doit distinguer autant que possible :
-
+```
 FAIT
 INTERPRÉTATION
 TÉMOIGNAGE
@@ -632,7 +644,7 @@ TRADITION
 HYPOTHÈSE
 INCERTITUDE
 CONTROVERSE
-
+```
 L'objectif n'est pas de supprimer la complexité de l'histoire.
 
 L'objectif est de la rendre compréhensible.
@@ -642,7 +654,7 @@ Documentation et aventure
 Une information documentaire n'est pas nécessairement destinée à devenir immédiatement une page visible par l'utilisateur.
 
 Elle peut servir de base à une aventure future.
-
+```
 Par exemple :
 
 Connaissance historique
@@ -672,12 +684,14 @@ un quiz ;
 une carte ;
 une conversation avec le Gardien ;
 une autre aventure.
-Rôle des chercheurs
+```
+
+#Rôle des chercheurs
 
 Les chercheurs sont responsables de la construction de la mémoire documentaire.
 
 Ils doivent :
-
+```
 rechercher ;
 comparer ;
 documenter ;
@@ -689,6 +703,7 @@ signaler les incertitudes ;
 identifier les relations ;
 proposer des utilisations pédagogiques ;
 proposer des possibilités d'aventure.
+```
 
 Le travail du chercheur ne consiste donc pas uniquement à trouver des informations.
 
@@ -701,14 +716,14 @@ HERITIA privilégie :
 une information bien documentée plutôt qu'une grande quantité d'informations mal vérifiées.
 
 Une recherche doit être :
-
+```
 compréhensible ;
 structurée ;
 traçable ;
 vérifiable ;
 contextualisée ;
 réutilisable.
-
+```
 La quantité de contenu ne doit jamais remplacer la qualité documentaire.
 
 Évolution du repository
@@ -721,21 +736,22 @@ De nouvelles catégories, périodes, index et relations pourront être ajoutés 
 
 Toute modification importante de la structure doit cependant rester cohérente avec les principes fondamentaux du repository.
 
-Vision
+#Vision
 
 HERITIA-DOCS n'est pas seulement une documentation.
 
 C'est la base de connaissances qui permettra à HERITIA de raconter l'histoire de la République Démocratique du Congo de manière :
-
+```
 documentée ;
 accessible ;
 connectée ;
 pédagogique ;
 interactive ;
 exploratoire.
+```
 
 Notre objectif final est de permettre à chaque utilisateur de ne pas simplement lire l'histoire, mais de pouvoir la découvrir.
-
+```
 La chaîne HERITIA
 RECHERCHER
     ↓
@@ -750,13 +766,13 @@ RELIER
 TRANSMETTRE
     ↓
 EXPLORER
-
+```
 Les chercheurs construisent la mémoire.
 Les relations donnent vie à la mémoire.
 Le Gardien guide à travers la mémoire.
 L'aventure permet de la découvrir.
 
-Statut
+#Statut
 
 Repository en développement.
 
