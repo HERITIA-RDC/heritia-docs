@@ -85,7 +85,7 @@ RELATIONS
    ▼
 EXPÉRIENCE
 ```
-##1. Source
+## 1. Source
 
 La source est le document à partir duquel une information est obtenue.
 
@@ -103,7 +103,7 @@ autre source fiable.
 
 Une source doit toujours être identifiable.
 
-##2. Connaissance
+## 2. Connaissance
 
 La connaissance correspond aux informations extraites et structurées à partir des sources.
 
@@ -127,7 +127,7 @@ Une connaissance ne doit pas être simplement copiée depuis une source.
 
 Elle doit être comprise, structurée, contextualisée et accompagnée de sa provenance.
 
-##3. Relations
+## 3. Relations
 
 Les connaissances de HERITIA ne doivent pas rester isolées.
 
@@ -160,7 +160,7 @@ Ou :
 Ces relations permettront progressivement de construire un véritable graphe de connaissances HERITIA.
 ```
 
-##4. Expérience
+## 4. Expérience
 
 Les connaissances et leurs relations alimentent ensuite les expériences proposées par HERITIA.
 
@@ -246,7 +246,7 @@ Nous voulons plutôt extraire les connaissances et les organiser selon les sujet
 
 La source reste néanmoins conservée comme référence afin de garantir la traçabilité.
 
-#Architecture du repository
+# Architecture du repository
 ```
 heritia-docs/
 │
@@ -344,7 +344,7 @@ Dans ce cas, elle ne doit pas être forcée dans une seule période.
 
 Les connaissances pertinentes doivent être réparties dans les sujets correspondants tout en conservant la source originale.
 
-#10 — Grands événements
+# 10 — Grands événements
 
 Ce dossier regroupe les événements suffisamment importants pour constituer des sujets historiques majeurs ou traverser plusieurs périodes.
 ```
@@ -358,7 +358,7 @@ Exemples possibles :
 ```
 Cette catégorie doit être utilisée lorsqu'un événement possède une importance particulière dans la mémoire collective et mérite d'être retrouvé indépendamment de sa période historique.
 
-#11 — Thèmes transversaux
+# 11 — Thèmes transversaux
 
 Certains sujets ne peuvent pas être correctement représentés par une seule période.
 
@@ -397,7 +397,7 @@ Les informations détaillées sur une personne peuvent être conservées ici lor
 
 Les références vers les recherches historiques concernées doivent être conservées.
 
-#13 — Lieux et territoires
+# 13 — Lieux et territoires
 
 Ce dossier regroupe les lieux importants pour la mémoire historique et culturelle.
 ```
@@ -416,7 +416,7 @@ paysages patrimoniaux.
 
 Un lieu peut être associé à plusieurs périodes et plusieurs événements.
 ```
-#14 — Patrimoine
+# 14 — Patrimoine
 ```
 Le patrimoine comprend notamment :
 
@@ -442,7 +442,7 @@ connaissances traditionnelles.
 
 Le patrimoine doit être documenté avec son contexte historique et culturel.
 ```
-#15 — Sources
+# 15 — Sources
 
 Ce dossier conserve la provenance documentaire.
 ```
@@ -463,7 +463,7 @@ D'où vient cette information ?
 
 Chaque connaissance importante doit pouvoir être reliée à une ou plusieurs sources.
 
-#16 — Index
+# 16 — Index
 
 Le dossier 16-index sert à créer des points d'accès rapides aux connaissances.
 
@@ -533,15 +533,15 @@ Le travail documentaire suit le processus suivant :
 9. EXPÉRIENCE
 ```
 
-###1. Source
+### 1. Source
 
 Le chercheur sélectionne une ou plusieurs sources pertinentes.
 
-###2. Recherche
+### 2. Recherche
 
 La source est étudiée avec le modèle officiel de recherche HERITIA.
 
-###3. Extraction
+### 3. Extraction
 
 Les informations pertinentes sont extraites :
 ```
@@ -556,29 +556,29 @@ témoignages ;
 informations pédagogiques ;
 etc.
 ```
-###4. Structuration
+### 4. Structuration
 
 Les informations sont organisées selon le modèle HERITIA.
 
-###5. Vérification
+### 5. Vérification
 
 Les informations importantes doivent être vérifiées.
 
 Les contradictions, incertitudes et limites des sources doivent être conservées lorsqu'elles existent.
 
-###6. Classification
+### 6. Classification
 
 Les connaissances sont placées dans les dossiers appropriés.
 
-###7. Relations
+### 7. Relations
 
 Les connexions avec les autres connaissances sont identifiées.
 
-###8. Intégration
+### 8. Intégration
 
 Les documents sont envoyés dans le repository selon les règles de contribution du projet.
 
-###9. Expérience
+### 9. Expérience
 
 Les connaissances peuvent ensuite être utilisées pour construire :
 ```
@@ -686,7 +686,7 @@ une conversation avec le Gardien ;
 une autre aventure.
 ```
 
-#Rôle des chercheurs
+# Rôle des chercheurs
 
 Les chercheurs sont responsables de la construction de la mémoire documentaire.
 
@@ -736,7 +736,7 @@ De nouvelles catégories, périodes, index et relations pourront être ajoutés 
 
 Toute modification importante de la structure doit cependant rester cohérente avec les principes fondamentaux du repository.
 
-#Vision
+# Vision
 
 HERITIA-DOCS n'est pas seulement une documentation.
 
