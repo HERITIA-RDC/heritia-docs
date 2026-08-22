@@ -1,74 +1,112 @@
-# Modèle officiel de recherche HERITIA
+# Modèle Officiel de Recherche HERITIA
 
-> Document de référence pour la collecte, la structuration, la vérification et la préparation des connaissances historiques et culturelles destinées à HERITIA.
+> Document de référence pour la collecte, l'organisation, la vérification et la transformation des connaissances destinées à HERITIA.
 
 ---
 
-## 1. Objectif
+## 1. Objectif du modèle
 
-Le modèle de recherche HERITIA définit la manière dont les informations historiques, culturelles, géographiques et patrimoniales doivent être collectées et organisées avant leur intégration dans la plateforme.
+Le présent modèle définit la manière dont les chercheurs de HERITIA doivent collecter et organiser les informations historiques, culturelles, scientifiques et patrimoniales.
 
-L'objectif n'est pas de copier des livres, des articles ou des documents dans HERITIA.
+L'objectif n'est pas de simplement accumuler des documents.
 
-L'objectif est de transformer des sources fiables en **connaissances structurées, vérifiées et reliées entre elles**, afin qu'elles puissent ensuite être utilisées pour construire une expérience d'exploration historique et culturelle.
+HERITIA transforme les recherches en **expériences d'exploration**.
 
-HERITIA doit permettre à l'utilisateur de découvrir la mémoire de la République Démocratique du Congo comme une aventure.
+Chaque recherche doit donc permettre de comprendre :
 
-La recherche constitue donc la matière première de cette aventure.
+- ce qui s'est passé ;
+- où cela s'est passé ;
+- quand cela s'est passé ;
+- qui était impliqué ;
+- pourquoi cela s'est produit ;
+- quelles en furent les conséquences ;
+- quel héritage cela a laissé ;
+- pourquoi cette information est importante aujourd'hui.
+
+Les informations collectées pourront ensuite être utilisées dans différents systèmes de HERITIA :
+
+- articles ;
+- chronologie interactive ;
+- musée numérique ;
+- expéditions ;
+- quiz ;
+- passeport culturel ;
+- carte interactive ;
+- galerie ;
+- communautés ;
+- recherche intelligente ;
+- Gardien de la Mémoire.
 
 ---
 
 # 2. Principe fondamental
 
-Une recherche HERITIA doit toujours répondre à trois questions :
+Une recherche HERITIA doit être pensée comme une **pièce d'histoire pouvant devenir une étape d'aventure**.
 
-### Qu'avons-nous découvert ?
+Le chercheur ne doit donc pas seulement répondre à :
 
-Les faits, événements, personnages, lieux, périodes, traditions et autres informations établis à partir des sources.
+> « Quelles informations puis-je trouver sur ce sujet ? »
 
-### Comment savons-nous que c'est vrai ?
+Il doit également rechercher :
 
-Les sources utilisées, leur fiabilité, les éventuelles divergences et la vérification effectuée.
+> « Comment cette connaissance pourra-t-elle être racontée, explorée et reliée à d'autres connaissances dans HERITIA ? »
 
-### Comment cette connaissance peut-elle être utilisée dans HERITIA ?
-
-L'information peut-elle devenir :
-
-- un article ;
-- une étape de chronologie ;
-- une expédition ;
-- une découverte ;
-- un lieu à explorer ;
-- un personnage ;
-- un élément de patrimoine ;
-- un quiz ;
-- un élément du Passeport culturel ;
-- une interaction avec le Gardien de la Mémoire ;
-- une carte interactive ;
-- une galerie ;
-- une connexion entre plusieurs sujets ?
-
-Une bonne recherche ne fournit donc pas seulement des informations.
-
-Elle fournit des **éléments connectables**.
+Chaque sujet doit pouvoir devenir un élément du monde historique de HERITIA.
 
 ---
 
-# 3. Le parcours d'une recherche
+# 3. Informations générales
 
-Toute recherche doit suivre le parcours suivant :
+Chaque recherche doit commencer par les informations générales du sujet.
+
+## Champs obligatoires
+
+### Titre
+
+Nom principal du sujet.
+
+### Sous-titre
+
+Phrase courte permettant de préciser le sujet lorsque nécessaire.
+
+### Catégorie
+
+Grande catégorie à laquelle appartient le sujet.
+
+Exemples :
+
+- Préhistoire
+- Antiquité
+- Royaume
+- Colonial
+- Indépendance
+- République
+- Patrimoine
+- Personnage
+- Lieu
+- Événement
+
+### Sous-catégorie
+
+Classification plus précise du sujet.
+
+### Résumé
+
+Résumé court permettant de comprendre immédiatement le sujet.
+
+Le résumé doit pouvoir être utilisé comme présentation rapide dans HERITIA.
+
+### Description complète
+
+Présentation détaillée du sujet.
+
+Elle doit expliquer le sujet de manière claire, structurée et accessible.
+
+### Langue
+
+Langue principale des sources et de la recherche.
+
+Exemple :
 
 ```text
-SOURCE
-   ↓
-EXTRACTION
-   ↓
-STRUCTURATION
-   ↓
-VÉRIFICATION
-   ↓
-CONNEXIONS
-   ↓
-PRÉPARATION POUR HERITIA
-   ↓
-AVENTURE
+Français
