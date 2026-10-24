@@ -83,7 +83,7 @@ docker context show
 ## 4. Se placer dans le dossier de la base
 
 ```powershell
-cd E:\heritia-docs\17-technique\database
+cd heritia-docs\17-technique\database
 ```
 
 Toutes les commandes suivantes doivent être lancées depuis ce dossier.
