@@ -1,0 +1,851 @@
+generator client {
+  provider = "prisma-client"
+  output   = "../generated/prisma"
+}
+
+datasource db {
+  provider = "postgresql"
+}
+
+enum NodeType {
+  TOPIC
+  PERSON
+  PLACE
+  ORGANIZATION
+  EVENT
+  PERIOD
+  LANGUAGE
+  HERITAGE_ITEM
+  PRACTICE
+  CONCEPT
+  MOVEMENT
+  POLITICAL_ENTITY
+}
+
+enum PublicationStatus {
+  DRAFT
+  NEEDS_REVIEW
+  VERIFIED
+  CONTESTED
+  ARCHIVED
+}
+
+enum ClaimKind {
+  FACT
+  INTERPRETATION
+  TESTIMONY
+  HYPOTHESIS
+  APPROXIMATE_DATE
+  CONTRADICTION
+  UNKNOWN
+  NEEDS_VERIFICATION
+}
+
+enum Confidence {
+  LOW
+  MEDIUM
+  HIGH
+}
+
+enum SourceType {
+  BOOK
+  BOOK_CHAPTER
+  ACADEMIC_ARTICLE
+  ARCHIVE
+  OFFICIAL_DOCUMENT
+  MUSEUM_PUBLICATION
+  WEB_PAGE
+  MAP
+  IMAGE
+  AUDIO
+  VIDEO
+  AI_WORKING_NOTE
+  OTHER
+}
+
+enum SourceStatus {
+  INVENTORY_ONLY
+  PARTIALLY_ANALYZED
+  ANALYZED
+  METADATA_ONLY
+  NEEDS_OCR
+  NEEDS_TRANSCRIPTION
+  RESEARCH_LEAD_ONLY
+  OUT_OF_SCOPE
+  EXCLUDED_AS_EVIDENCE
+  ARCHIVED
+}
+
+enum RightsStatus {
+  UNKNOWN
+  COPYRIGHTED
+  PERMISSION_GRANTED
+  PUBLIC_DOMAIN
+  RESTRICTED
+}
+
+enum ExperienceType {
+  ARTICLE
+  QUIZ
+  MAP
+  TIMELINE
+  ADVENTURE
+  EXHIBITION
+  LEARNING_PATH
+}
+
+enum IngestionStatus {
+  RUNNING
+  SUCCEEDED
+  FAILED
+  ROLLED_BACK
+}
+
+enum QuizQuestionType {
+  SINGLE_CHOICE
+  MULTIPLE_CHOICE
+  TRUE_FALSE
+  SOURCE_CLASSIFICATION
+}
+
+enum QuizAttemptStatus {
+  STARTED
+  SUBMITTED
+  ABANDONED
+  INVALIDATED
+}
+
+enum WorkflowStatus {
+  DRAFT
+  SUBMITTED
+  IN_REVIEW
+  CHANGES_REQUESTED
+  APPROVED
+  SCHEDULED
+  PUBLISHED
+  REJECTED
+  WITHDRAWN
+  ARCHIVED
+}
+
+enum RevisionOrigin {
+  GIT_IMPORT
+  ADMIN_EDITOR
+}
+
+enum EditorialContentType {
+  KNOWLEDGE_NODE
+  SOURCE
+  QUIZ
+  EXPERIENCE
+  GUARDIAN_CARD
+  MEDIA
+}
+
+enum ReviewDecision {
+  APPROVE
+  REQUEST_CHANGES
+  REJECT
+}
+
+enum PublicationChannel {
+  WEB
+  GUARDIAN
+  GAMEPLAY
+  ADMIN_PREVIEW
+}
+
+enum AuditAction {
+  CREATE
+  UPDATE
+  SUBMIT
+  START_REVIEW
+  APPROVE
+  REQUEST_CHANGES
+  REJECT
+  SCHEDULE
+  PUBLISH
+  UNPUBLISH
+  ARCHIVE
+}
+
+enum ProgressionEventType {
+  QUIZ_SUBMITTED
+  QUIZ_PASSED
+  FIRST_PASS_BONUS
+  MASTERY_UPDATED
+  BADGE_AWARDED
+  ADMIN_ADJUSTMENT
+}
+
+enum ExtractionMethod {
+  TEXT_LAYER
+  OCR
+  MANUAL_TRANSCRIPTION
+  AUDIO_TRANSCRIPTION
+  VIDEO_TRANSCRIPTION
+  METADATA_ONLY
+}
+
+enum ExtractionReviewStatus {
+  RAW
+  NEEDS_REVIEW
+  VERIFIED
+  REJECTED
+}
+
+model KnowledgeNode {
+  id             String            @id @default(cuid())
+  externalId     String            @unique
+  slug           String            @unique
+  type           NodeType
+  title          String
+  summary        String?           @db.Text
+  status         PublicationStatus @default(DRAFT)
+  locale         String            @default("fr-CD")
+  metadata       Json?
+  sourceRevision String
+  publishedAt    DateTime?
+  createdAt      DateTime          @default(now())
+  updatedAt      DateTime          @updatedAt
+
+  aliases        NodeAlias[]
+  claims         Claim[]
+  contentBlocks  ContentBlock[]
+  outgoing       Relation[]            @relation("OutgoingRelations")
+  incoming       Relation[]            @relation("IncomingRelations")
+  guardianCards  GuardianCard[]
+  experiences    Experience[]
+  quizzes        Quiz[]
+  playerProgress PlayerTopicProgress[]
+  embeddings     ContentEmbedding[]
+  person         PersonProfile?
+  place          PlaceProfile?
+  event          EventProfile?
+  organization   OrganizationProfile?
+  heritage       HeritageProfile?
+  language       LanguageProfile?
+
+  @@index([type, status])
+  @@index([status, publishedAt])
+}
+
+model NodeAlias {
+  id     String        @id @default(cuid())
+  nodeId String
+  value  String
+  locale String        @default("fr-CD")
+  kind   String?
+  node   KnowledgeNode @relation(fields: [nodeId], references: [id], onDelete: Cascade)
+
+  @@unique([nodeId, value, locale])
+  @@index([value])
+}
+
+model PersonProfile {
+  nodeId         String        @id
+  birthDate      DateTime?     @db.Date
+  birthYearStart Int?
+  birthYearEnd   Int?
+  deathDate      DateTime?     @db.Date
+  deathYearStart Int?
+  deathYearEnd   Int?
+  genderNote     String?
+  node           KnowledgeNode @relation(fields: [nodeId], references: [id], onDelete: Cascade)
+}
+
+model PlaceProfile {
+  nodeId      String        @id
+  countryCode String?       @db.Char(2)
+  latitude    Decimal?      @db.Decimal(9, 6)
+  longitude   Decimal?      @db.Decimal(9, 6)
+  geometryRef String?
+  node        KnowledgeNode @relation(fields: [nodeId], references: [id], onDelete: Cascade)
+}
+
+model EventProfile {
+  nodeId        String        @id
+  startDate     DateTime?     @db.Date
+  endDate       DateTime?     @db.Date
+  startYear     Int?
+  endYear       Int?
+  datePrecision String?
+  node          KnowledgeNode @relation(fields: [nodeId], references: [id], onDelete: Cascade)
+}
+
+model OrganizationProfile {
+  nodeId      String        @id
+  foundedYear Int?
+  endedYear   Int?
+  node        KnowledgeNode @relation(fields: [nodeId], references: [id], onDelete: Cascade)
+}
+
+model HeritageProfile {
+  nodeId       String        @id
+  tangible     Boolean
+  rightsStatus RightsStatus  @default(UNKNOWN)
+  collection   String?
+  inventoryRef String?
+  node         KnowledgeNode @relation(fields: [nodeId], references: [id], onDelete: Cascade)
+}
+
+model LanguageProfile {
+  nodeId     String        @id
+  iso6393    String?       @db.Char(3)
+  glottocode String?
+  node       KnowledgeNode @relation(fields: [nodeId], references: [id], onDelete: Cascade)
+}
+
+model ContentBlock {
+  id             String             @id @default(cuid())
+  externalId     String             @unique
+  nodeId         String
+  key            String
+  title          String
+  body           String             @db.Text
+  order          Int
+  locale         String             @default("fr-CD")
+  status         PublicationStatus  @default(DRAFT)
+  normalizedHash String
+  node           KnowledgeNode      @relation(fields: [nodeId], references: [id], onDelete: Cascade)
+  embeddings     ContentEmbedding[]
+
+  @@unique([nodeId, key, locale])
+  @@index([nodeId, status, order])
+}
+
+model Claim {
+  id             String              @id @default(cuid())
+  externalId     String              @unique
+  nodeId         String
+  kind           ClaimKind
+  text           String              @db.Text
+  confidence     Confidence
+  status         PublicationStatus   @default(DRAFT)
+  validFromYear  Int?
+  validToYear    Int?
+  reviewNote     String?             @db.Text
+  sourceRevision String
+  createdAt      DateTime            @default(now())
+  updatedAt      DateTime            @updatedAt
+  node           KnowledgeNode       @relation(fields: [nodeId], references: [id], onDelete: Cascade)
+  citations      ClaimCitation[]
+  guardianUses   GuardianClaim[]
+  quizQuestions  QuizQuestionClaim[]
+
+  @@index([nodeId, status])
+  @@index([kind, confidence, status])
+}
+
+model Source {
+  id                 String              @id @default(cuid())
+  externalId         String              @unique
+  type               SourceType
+  title              String
+  creators           String[]
+  publisher          String?
+  publishedYear      Int?
+  publishedDate      DateTime?           @db.Date
+  language           String?
+  isbn               String?
+  canonicalUrl       String?
+  archiveRef         String?
+  status             SourceStatus
+  reliabilityNote    String?             @db.Text
+  metadata           Json?
+  createdAt          DateTime            @default(now())
+  updatedAt          DateTime            @updatedAt
+  assets             SourceAsset[]
+  extractedFragments ExtractedFragment[]
+  claimCitations     ClaimCitation[]
+  relationCitations  RelationCitation[]
+
+  @@index([type, status])
+  @@index([publishedYear])
+}
+
+model SourceAsset {
+  id             String          @id @default(cuid())
+  sourceId       String
+  sha256         String          @db.Char(64)
+  originalName   String
+  mediaType      String
+  byteSize       BigInt
+  pageCount      Int?
+  durationMs     BigInt?
+  localRef       String?
+  storageKey     String?
+  rightsStatus   RightsStatus    @default(UNKNOWN)
+  isDuplicate    Boolean         @default(false)
+  source         Source          @relation(fields: [sourceId], references: [id], onDelete: Cascade)
+  extractionRuns ExtractionRun[]
+
+  @@index([sourceId])
+  @@index([sha256])
+}
+
+model ClaimCitation {
+  id         String             @id @default(cuid())
+  claimId    String
+  sourceId   String
+  locator    String
+  pageStart  Int?
+  pageEnd    Int?
+  section    String?
+  note       String?            @db.Text
+  fragmentId String?
+  claim      Claim              @relation(fields: [claimId], references: [id], onDelete: Cascade)
+  source     Source             @relation(fields: [sourceId], references: [id], onDelete: Restrict)
+  fragment   ExtractedFragment? @relation(fields: [fragmentId], references: [id], onDelete: SetNull)
+
+  @@unique([claimId, sourceId, locator])
+  @@index([sourceId])
+  @@index([fragmentId])
+}
+
+model ExtractionRun {
+  id            String              @id @default(cuid())
+  externalId    String              @unique
+  sourceAssetId String
+  method        ExtractionMethod
+  toolName      String?
+  toolVersion   String?
+  status        IngestionStatus     @default(RUNNING)
+  startedAt     DateTime            @default(now())
+  finishedAt    DateTime?
+  metadata      Json?
+  errorMessage  String?             @db.Text
+  sourceAsset   SourceAsset         @relation(fields: [sourceAssetId], references: [id], onDelete: Cascade)
+  fragments     ExtractedFragment[]
+
+  @@index([sourceAssetId, status])
+}
+
+model ExtractedFragment {
+  id              String                 @id @default(cuid())
+  externalId      String                 @unique
+  extractionRunId String
+  sourceId        String
+  locator         String
+  pageStart       Int?
+  pageEnd         Int?
+  startMs         BigInt?
+  endMs           BigInt?
+  excerpt         String?                @db.Text
+  researchNote    String?                @db.Text
+  language        String?
+  checksum        String                 @db.Char(64)
+  status          ExtractionReviewStatus @default(RAW)
+  reviewedAt      DateTime?
+  createdAt       DateTime               @default(now())
+  extractionRun   ExtractionRun          @relation(fields: [extractionRunId], references: [id], onDelete: Cascade)
+  source          Source                 @relation(fields: [sourceId], references: [id], onDelete: Restrict)
+  citations       ClaimCitation[]
+
+  @@unique([extractionRunId, locator, checksum])
+  @@index([sourceId, status])
+  @@index([pageStart, pageEnd])
+}
+
+model Relation {
+  id             String             @id @default(cuid())
+  externalId     String             @unique
+  sourceNodeId   String
+  targetNodeId   String
+  type           String
+  label          String?
+  confidence     Confidence
+  status         PublicationStatus  @default(DRAFT)
+  validFromYear  Int?
+  validToYear    Int?
+  sourceRevision String
+  createdAt      DateTime           @default(now())
+  updatedAt      DateTime           @updatedAt
+  sourceNode     KnowledgeNode      @relation("OutgoingRelations", fields: [sourceNodeId], references: [id], onDelete: Cascade)
+  targetNode     KnowledgeNode      @relation("IncomingRelations", fields: [targetNodeId], references: [id], onDelete: Cascade)
+  citations      RelationCitation[]
+
+  @@unique([sourceNodeId, type, targetNodeId, validFromYear])
+  @@index([sourceNodeId, type, status])
+  @@index([targetNodeId, type, status])
+}
+
+model RelationCitation {
+  id         String   @id @default(cuid())
+  relationId String
+  sourceId   String
+  locator    String
+  note       String?  @db.Text
+  relation   Relation @relation(fields: [relationId], references: [id], onDelete: Cascade)
+  source     Source   @relation(fields: [sourceId], references: [id], onDelete: Restrict)
+
+  @@unique([relationId, sourceId, locator])
+  @@index([sourceId])
+}
+
+model GuardianCard {
+  id                 String            @id @default(cuid())
+  externalId         String            @unique
+  nodeId             String
+  locale             String            @default("fr-CD")
+  questionHints      String[]
+  answerGuidance     String            @db.Text
+  cautions           String[]
+  displayMode        String            @default("EXPLANATORY")
+  displayOrder       String[]
+  showSources        Boolean           @default(true)
+  showConfidence     Boolean           @default(true)
+  showContradictions Boolean           @default(true)
+  fallbackMessage    String            @db.Text
+  status             PublicationStatus @default(DRAFT)
+  sourceRevision     String
+  publishedAt        DateTime?
+  node               KnowledgeNode     @relation(fields: [nodeId], references: [id], onDelete: Cascade)
+  claims             GuardianClaim[]
+
+  @@index([nodeId, status])
+}
+
+model GuardianClaim {
+  guardianCardId String
+  claimId        String
+  order          Int
+  guardianCard   GuardianCard @relation(fields: [guardianCardId], references: [id], onDelete: Cascade)
+  claim          Claim        @relation(fields: [claimId], references: [id], onDelete: Cascade)
+
+  @@id([guardianCardId, claimId])
+  @@index([claimId])
+}
+
+model Experience {
+  id         String            @id @default(cuid())
+  externalId String            @unique
+  nodeId     String
+  type       ExperienceType
+  title      String
+  locale     String            @default("fr-CD")
+  status     PublicationStatus @default(DRAFT)
+  config     Json
+  node       KnowledgeNode     @relation(fields: [nodeId], references: [id], onDelete: Cascade)
+
+  @@index([nodeId, type, status])
+}
+
+model Quiz {
+  id                  String            @id @default(cuid())
+  externalId          String            @unique
+  slug                String            @unique
+  subjectNodeId       String
+  title               String
+  description         String?           @db.Text
+  locale              String            @default("fr-CD")
+  status              PublicationStatus @default(DRAFT)
+  passingScorePercent Int
+  baseXp              Int               @default(0)
+  firstPassBonusXp    Int               @default(0)
+  maxRepeatXp         Int               @default(0)
+  masteryTags         String[]
+  version             Int               @default(1)
+  sourceRevision      String
+  publishedAt         DateTime?
+  createdAt           DateTime          @default(now())
+  updatedAt           DateTime          @updatedAt
+  subject             KnowledgeNode     @relation(fields: [subjectNodeId], references: [id], onDelete: Cascade)
+  questions           QuizQuestion[]
+  attempts            QuizAttempt[]
+
+  @@index([subjectNodeId, status])
+  @@index([status, publishedAt])
+}
+
+model QuizQuestion {
+  id          String              @id @default(cuid())
+  externalId  String              @unique
+  quizId      String
+  type        QuizQuestionType
+  prompt      String              @db.Text
+  explanation String              @db.Text
+  difficulty  Int
+  points      Int
+  order       Int
+  quiz        Quiz                @relation(fields: [quizId], references: [id], onDelete: Cascade)
+  options     QuizOption[]
+  claims      QuizQuestionClaim[]
+  responses   QuizResponse[]
+
+  @@unique([quizId, order])
+  @@index([quizId])
+}
+
+model QuizOption {
+  id         String               @id @default(cuid())
+  externalId String               @unique
+  questionId String
+  text       String               @db.Text
+  isCorrect  Boolean
+  feedback   String               @db.Text
+  order      Int
+  question   QuizQuestion         @relation(fields: [questionId], references: [id], onDelete: Cascade)
+  selections QuizResponseOption[]
+
+  @@unique([questionId, order])
+  @@index([questionId])
+}
+
+model QuizQuestionClaim {
+  questionId String
+  claimId    String
+  question   QuizQuestion @relation(fields: [questionId], references: [id], onDelete: Cascade)
+  claim      Claim        @relation(fields: [claimId], references: [id], onDelete: Restrict)
+
+  @@id([questionId, claimId])
+  @@index([claimId])
+}
+
+model PlayerProfile {
+  id                String                @id @default(cuid())
+  externalUserId    String                @unique
+  totalXp           Int                   @default(0)
+  level             Int                   @default(1)
+  createdAt         DateTime              @default(now())
+  updatedAt         DateTime              @updatedAt
+  lastActivityAt    DateTime?
+  attempts          QuizAttempt[]
+  topicProgress     PlayerTopicProgress[]
+  progressionEvents ProgressionEvent[]
+  achievements      PlayerAchievement[]
+}
+
+model QuizAttempt {
+  id                String             @id @default(cuid())
+  idempotencyKey    String             @unique
+  playerId          String
+  quizId            String
+  quizVersion       Int
+  status            QuizAttemptStatus  @default(STARTED)
+  startedAt         DateTime           @default(now())
+  submittedAt       DateTime?
+  scorePoints       Int?
+  maxPoints         Int?
+  scorePercent      Decimal?           @db.Decimal(5, 2)
+  passed            Boolean?
+  earnedXp          Int                @default(0)
+  player            PlayerProfile      @relation(fields: [playerId], references: [id], onDelete: Cascade)
+  quiz              Quiz               @relation(fields: [quizId], references: [id], onDelete: Restrict)
+  responses         QuizResponse[]
+  progressionEvents ProgressionEvent[]
+
+  @@index([playerId, submittedAt])
+  @@index([quizId, status])
+}
+
+model QuizResponse {
+  id            String               @id @default(cuid())
+  attemptId     String
+  questionId    String
+  isCorrect     Boolean?
+  awardedPoints Int?
+  answeredAt    DateTime             @default(now())
+  attempt       QuizAttempt          @relation(fields: [attemptId], references: [id], onDelete: Cascade)
+  question      QuizQuestion         @relation(fields: [questionId], references: [id], onDelete: Restrict)
+  selected      QuizResponseOption[]
+
+  @@unique([attemptId, questionId])
+  @@index([questionId])
+}
+
+model QuizResponseOption {
+  responseId String
+  optionId   String
+  response   QuizResponse @relation(fields: [responseId], references: [id], onDelete: Cascade)
+  option     QuizOption   @relation(fields: [optionId], references: [id], onDelete: Restrict)
+
+  @@id([responseId, optionId])
+  @@index([optionId])
+}
+
+model PlayerTopicProgress {
+  playerId       String
+  nodeId         String
+  masteryPercent Decimal       @default(0) @db.Decimal(5, 2)
+  attemptsCount  Int           @default(0)
+  passedQuizzes  Int           @default(0)
+  earnedXp       Int           @default(0)
+  lastActivityAt DateTime?
+  player         PlayerProfile @relation(fields: [playerId], references: [id], onDelete: Cascade)
+  node           KnowledgeNode @relation(fields: [nodeId], references: [id], onDelete: Cascade)
+
+  @@id([playerId, nodeId])
+  @@index([nodeId, masteryPercent])
+}
+
+model ProgressionEvent {
+  id             String               @id @default(cuid())
+  idempotencyKey String               @unique
+  playerId       String
+  attemptId      String?
+  type           ProgressionEventType
+  xpDelta        Int                  @default(0)
+  reason         String
+  metadata       Json?
+  createdAt      DateTime             @default(now())
+  player         PlayerProfile        @relation(fields: [playerId], references: [id], onDelete: Cascade)
+  attempt        QuizAttempt?         @relation(fields: [attemptId], references: [id], onDelete: SetNull)
+
+  @@index([playerId, createdAt])
+  @@index([attemptId])
+}
+
+model BadgeDefinition {
+  id          String              @id @default(cuid())
+  code        String              @unique
+  title       String
+  description String              @db.Text
+  criteria    Json
+  active      Boolean             @default(true)
+  awards      PlayerAchievement[]
+}
+
+model PlayerAchievement {
+  playerId  String
+  badgeId   String
+  awardedAt DateTime        @default(now())
+  metadata  Json?
+  player    PlayerProfile   @relation(fields: [playerId], references: [id], onDelete: Cascade)
+  badge     BadgeDefinition @relation(fields: [badgeId], references: [id], onDelete: Restrict)
+
+  @@id([playerId, badgeId])
+  @@index([badgeId])
+}
+
+model AdminIdentity {
+  id              String              @id @default(cuid())
+  externalSubject String              @unique
+  displayName     String?
+  roles           String[]
+  active          Boolean             @default(true)
+  createdAt       DateTime            @default(now())
+  updatedAt       DateTime            @updatedAt
+  revisions       ContentRevision[]
+  reviews         EditorialReview[]
+  publications    PublicationTarget[]
+  auditEvents     AdminAuditEvent[]
+}
+
+model EditorialItem {
+  id               String               @id @default(cuid())
+  externalId       String               @unique
+  contentType      EditorialContentType
+  targetExternalId String
+  title            String
+  locale           String               @default("fr-CD")
+  latestVersion    Int                  @default(0)
+  createdAt        DateTime             @default(now())
+  updatedAt        DateTime             @updatedAt
+  revisions        ContentRevision[]
+  publications     PublicationTarget[]
+
+  @@unique([contentType, targetExternalId, locale])
+  @@index([contentType, updatedAt])
+}
+
+model ContentRevision {
+  id             String              @id @default(cuid())
+  externalId     String              @unique
+  itemId         String
+  version        Int
+  origin         RevisionOrigin
+  status         WorkflowStatus      @default(DRAFT)
+  schemaVersion  String
+  payload        Json
+  checksum       String              @db.Char(64)
+  sourceRevision String?
+  createdById    String
+  createdAt      DateTime            @default(now())
+  submittedAt    DateTime?
+  approvedAt     DateTime?
+  item           EditorialItem       @relation(fields: [itemId], references: [id], onDelete: Cascade)
+  createdBy      AdminIdentity       @relation(fields: [createdById], references: [id], onDelete: Restrict)
+  reviews        EditorialReview[]
+  publications   PublicationTarget[]
+
+  @@unique([itemId, version])
+  @@index([status, createdAt])
+  @@index([createdById])
+}
+
+model EditorialReview {
+  id         String          @id @default(cuid())
+  revisionId String
+  reviewerId String
+  decision   ReviewDecision
+  comment    String?         @db.Text
+  createdAt  DateTime        @default(now())
+  revision   ContentRevision @relation(fields: [revisionId], references: [id], onDelete: Cascade)
+  reviewer   AdminIdentity   @relation(fields: [reviewerId], references: [id], onDelete: Restrict)
+
+  @@index([revisionId, createdAt])
+  @@index([reviewerId])
+}
+
+model PublicationTarget {
+  itemId        String
+  channel       PublicationChannel
+  revisionId    String
+  publishedById String
+  publishedAt   DateTime           @default(now())
+  scheduledFor  DateTime?
+  item          EditorialItem      @relation(fields: [itemId], references: [id], onDelete: Cascade)
+  revision      ContentRevision    @relation(fields: [revisionId], references: [id], onDelete: Restrict)
+  publishedBy   AdminIdentity      @relation(fields: [publishedById], references: [id], onDelete: Restrict)
+
+  @@id([itemId, channel])
+  @@index([revisionId])
+  @@index([publishedById])
+  @@index([channel, publishedAt])
+}
+
+model AdminAuditEvent {
+  id         String         @id @default(cuid())
+  actorId    String?
+  action     AuditAction
+  entityType String
+  entityId   String
+  metadata   Json?
+  createdAt  DateTime       @default(now())
+  actor      AdminIdentity? @relation(fields: [actorId], references: [id], onDelete: SetNull)
+
+  @@index([entityType, entityId, createdAt])
+  @@index([actorId, createdAt])
+}
+
+model ContentEmbedding {
+  id             String                       @id @default(cuid())
+  nodeId         String?
+  contentBlockId String?
+  model          String
+  dimensions     Int
+  normalizedHash String
+  embedding      Unsupported("vector(1536)")?
+  createdAt      DateTime                     @default(now())
+  node           KnowledgeNode?               @relation(fields: [nodeId], references: [id], onDelete: Cascade)
+  contentBlock   ContentBlock?                @relation(fields: [contentBlockId], references: [id], onDelete: Cascade)
+
+  @@unique([model, normalizedHash])
+  @@index([nodeId])
+  @@index([contentBlockId])
+}
+
+model IngestionRun {
+  id             String          @id @default(cuid())
+  sourceRevision String
+  schemaVersion  String
+  status         IngestionStatus @default(RUNNING)
+  startedAt      DateTime        @default(now())
+  finishedAt     DateTime?
+  stats          Json?
+  errorMessage   String?         @db.Text
+
+  @@unique([sourceRevision, schemaVersion])
+  @@index([status, startedAt])
+}
