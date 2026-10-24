@@ -1,0 +1,69 @@
+{
+  "schemaVersion": "1.0.0",
+  "externalId": "QUIZ-MBUTI-IDENTITES-001",
+  "slug": "mbuti-identites-langues-et-sources",
+  "subjectId": "KN-PEUPLES-MBUTI-ITURI",
+  "title": "Noms, langues et histoire de l'Ituri",
+  "description": "Distinguer une catégorie générique, les groupes documentés et les limites des sources.",
+  "locale": "fr-CD",
+  "status": "NEEDS_REVIEW",
+  "passingScorePercent": 70,
+  "progression": {
+    "baseXp": 30,
+    "firstPassBonusXp": 20,
+    "maxRepeatXp": 5,
+    "masteryTags": ["mbuti", "ituri", "lecture-critique-des-sources"]
+  },
+  "prerequisiteQuizIds": [],
+  "learningObjectives": [
+    "Comprendre que Mbuti est employé comme terme générique dans la source.",
+    "Reconnaître la diversité linguistique documentée.",
+    "Distinguer indice archéologique et continuité identitaire démontrée."
+  ],
+  "questions": [
+    {
+      "externalId": "QST-MBUTI-001",
+      "type": "SINGLE_CHOICE",
+      "prompt": "Dans le chapitre de Serge Bahuchet, comment le terme « Mbuti » est-il utilisé ?",
+      "difficulty": 1,
+      "points": 10,
+      "claimIds": ["CLM-MBUTI-001"],
+      "sourceIds": ["SRC-BAHUCHET-1991-MBUTI"],
+      "options": [
+        {"id": "a", "text": "Comme un terme générique regroupant plusieurs groupes distincts", "isCorrect": true, "feedback": "Oui. La source distingue plusieurs groupes derrière cette appellation générale."},
+        {"id": "b", "text": "Comme le nom d'une langue unique", "isCorrect": false, "feedback": "Non. La source documente plusieurs langues."},
+        {"id": "c", "text": "Comme le nom officiel d'un État historique", "isCorrect": false, "feedback": "Non. La source n'établit pas cela."}
+      ],
+      "explanation": "La terminologie générale ne doit pas effacer les noms, langues et trajectoires distincts des groupes documentés."
+    },
+    {
+      "externalId": "QST-MBUTI-002",
+      "type": "TRUE_FALSE",
+      "prompt": "Les groupes décrits dans la source parlent tous une seule et même langue.",
+      "difficulty": 1,
+      "points": 10,
+      "claimIds": ["CLM-MBUTI-002"],
+      "sourceIds": ["SRC-BAHUCHET-1991-MBUTI"],
+      "options": [
+        {"id": "vrai", "text": "Vrai", "isCorrect": false, "feedback": "La source cite plusieurs langues et familles linguistiques."},
+        {"id": "faux", "text": "Faux", "isCorrect": true, "feedback": "Exact. La diversité linguistique est un élément central du dossier."}
+      ],
+      "explanation": "Le chapitre cite notamment kisua, efe et asua ; HERITIA ne doit donc pas présenter une langue mbuti unique."
+    },
+    {
+      "externalId": "QST-MBUTI-003",
+      "type": "SINGLE_CHOICE",
+      "prompt": "Que permettent d'affirmer les indices archéologiques anciens évoqués dans le dossier ?",
+      "difficulty": 3,
+      "points": 15,
+      "claimIds": ["CLM-MBUTI-005"],
+      "sourceIds": ["SRC-BAHUCHET-1991-MBUTI"],
+      "options": [
+        {"id": "a", "text": "Ils prouvent l'identité exacte des groupes actuels depuis la préhistoire", "isCorrect": false, "feedback": "Cette continuité identitaire n'est pas démontrée par ces seuls indices."},
+        {"id": "b", "text": "Ils éclairent une présence humaine ancienne, sans identifier automatiquement les communautés actuelles", "isCorrect": true, "feedback": "Oui. C'est la distinction critique attendue."},
+        {"id": "c", "text": "Ils ne donnent aucune information sur le passé du bassin", "isCorrect": false, "feedback": "Ils fournissent des indices, mais leur portée doit être limitée avec précision."}
+      ],
+      "explanation": "Une présence ancienne dans une région ne suffit pas à attribuer une identité contemporaine précise aux vestiges."
+    }
+  ]
+}

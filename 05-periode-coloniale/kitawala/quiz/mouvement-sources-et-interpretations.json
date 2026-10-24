@@ -1,0 +1,69 @@
+{
+  "schemaVersion": "1.0.0",
+  "externalId": "QUIZ-KITAWALA-SOURCES-001",
+  "slug": "kitawala-mouvement-sources-et-interpretations",
+  "subjectId": "KN-KITAWALA",
+  "title": "Kitawala : mouvement, sources et interprétations",
+  "description": "Éviter de réduire le Kitawala à une doctrine uniforme ou au vocabulaire des autorités coloniales.",
+  "locale": "fr-CD",
+  "status": "NEEDS_REVIEW",
+  "passingScorePercent": 70,
+  "progression": {
+    "baseXp": 35,
+    "firstPassBonusXp": 25,
+    "maxRepeatXp": 5,
+    "masteryTags": ["kitawala", "histoire-religieuse", "critique-des-archives"]
+  },
+  "prerequisiteQuizIds": [],
+  "learningObjectives": [
+    "Situer l'émergence du Kitawala dans les années 1920.",
+    "Reconnaître la diversité interne du mouvement.",
+    "Distinguer une catégorie administrative coloniale d'une définition historique neutre."
+  ],
+  "questions": [
+    {
+      "externalId": "QST-KITAWALA-001",
+      "type": "SINGLE_CHOICE",
+      "prompt": "Dans quelle période la monographie de Nicole Eggers situe-t-elle l'émergence du Kitawala au Congo ?",
+      "difficulty": 1,
+      "points": 10,
+      "claimIds": ["CLM-KITAWALA-001"],
+      "sourceIds": ["SRC-EGGERS-2023-KITAWALA"],
+      "options": [
+        {"id": "a", "text": "Les années 1920", "isCorrect": true, "feedback": "Oui. C'est le repère général donné dans l'introduction."},
+        {"id": "b", "text": "Les années 1880", "isCorrect": false, "feedback": "Ce repère n'est pas celui établi par la source."},
+        {"id": "c", "text": "Après 1960 seulement", "isCorrect": false, "feedback": "Le mouvement est documenté pendant la période coloniale."}
+      ],
+      "explanation": "Eggers suit l'histoire du Kitawala depuis les années 1920 et ses transformations ultérieures."
+    },
+    {
+      "externalId": "QST-KITAWALA-002",
+      "type": "TRUE_FALSE",
+      "prompt": "Le Kitawala peut être décrit comme une doctrine unique et identique dans tous les lieux et à toutes les époques.",
+      "difficulty": 2,
+      "points": 10,
+      "claimIds": ["CLM-KITAWALA-002"],
+      "sourceIds": ["SRC-EGGERS-2023-KITAWALA"],
+      "options": [
+        {"id": "vrai", "text": "Vrai", "isCorrect": false, "feedback": "La monographie insiste sur la diversité et les adaptations."},
+        {"id": "faux", "text": "Faux", "isCorrect": true, "feedback": "Exact. Les idées et pratiques varient selon les contextes."}
+      ],
+      "explanation": "HERITIA doit représenter les variations du mouvement plutôt que fabriquer une doctrine uniforme."
+    },
+    {
+      "externalId": "QST-KITAWALA-003",
+      "type": "SOURCE_CLASSIFICATION",
+      "prompt": "Comment faut-il traiter le mot « subversif » employé par des archives ou enquêtes coloniales à propos du Kitawala ?",
+      "difficulty": 3,
+      "points": 15,
+      "claimIds": ["CLM-KITAWALA-002", "CLM-KITAWALA-005"],
+      "sourceIds": ["SRC-EGGERS-2023-KITAWALA", "SRC-KUMU-KITAWALA"],
+      "options": [
+        {"id": "a", "text": "Comme une définition neutre et définitive du mouvement", "isCorrect": false, "feedback": "Le terme reflète le regard administratif et politique de l'époque."},
+        {"id": "b", "text": "Comme une catégorie coloniale à contextualiser", "isCorrect": true, "feedback": "Oui. Le vocabulaire de contrôle est lui-même un objet historique."},
+        {"id": "c", "text": "Comme une preuve que toutes les sources sont inutiles", "isCorrect": false, "feedback": "Une source biaisée peut être étudiée si son point de vue et ses limites sont explicités."}
+      ],
+      "explanation": "Les catégories administratives coloniales renseignent sur le pouvoir qui les produit ; elles ne remplacent pas l'analyse du mouvement."
+    }
+  ]
+}

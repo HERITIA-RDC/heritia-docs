@@ -1,0 +1,54 @@
+{
+  "schemaVersion": "1.0.0",
+  "sourceRevision": "example-only",
+  "nodes": [
+    {
+      "externalId": "KN-PEUPLES-MBUTI-ITURI",
+      "slug": "peuples-mbuti-ituri",
+      "type": "TOPIC",
+      "title": "Peuples mbuti de la forêt de l'Ituri",
+      "summary": "Plusieurs groupes forestiers de l'Ituri, distincts par leurs noms, langues et trajectoires.",
+      "status": "NEEDS_REVIEW",
+      "locale": "fr-CD",
+      "blocks": [
+        {
+          "externalId": "BLK-MBUTI-RESUME",
+          "key": "summary",
+          "title": "Résumé",
+          "order": 1,
+          "body": "Exemple de projection ; le contenu complet reste dans le dossier documentaire.",
+          "status": "NEEDS_REVIEW"
+        }
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "externalId": "SRC-BAHUCHET-1991-MBUTI",
+      "type": "BOOK_CHAPTER",
+      "title": "La forêt du Haut-Zaïre, mosaïque culturelle",
+      "creators": ["Serge Bahuchet"],
+      "publishedYear": 1991,
+      "status": "ANALYZED",
+      "reliabilityNote": "Source principale du premier lot ; mise à jour et revue communautaire requises."
+    }
+  ],
+  "claims": [
+    {
+      "externalId": "CLM-MBUTI-002",
+      "nodeId": "KN-PEUPLES-MBUTI-ITURI",
+      "kind": "FACT",
+      "text": "Les groupes décrits ne parlent pas une langue unique.",
+      "confidence": "HIGH",
+      "status": "NEEDS_REVIEW",
+      "citations": [
+        {
+          "sourceId": "SRC-BAHUCHET-1991-MBUTI",
+          "locator": "PDF pp. 5-6"
+        }
+      ]
+    }
+  ],
+  "relations": [],
+  "quizzes": []
+}

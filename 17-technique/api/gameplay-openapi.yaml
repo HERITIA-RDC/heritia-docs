@@ -1,0 +1,225 @@
+openapi: 3.1.2
+info:
+  title: HERITIA Gameplay API
+  version: 0.1.0
+  description: Quiz publiés, tentatives corrigées côté serveur et progression pseudonyme.
+  license:
+    name: Propriétaire — HERITIA
+    identifier: LicenseRef-HERITIA-Proprietary
+servers:
+  - url: /
+    description: Même origine que la passerelle Gameplay
+security:
+  - bearerAuth: []
+paths:
+  /v1/quizzes/{slug}:
+    get:
+      summary: Lire un quiz publié sans exposer ses réponses
+      operationId: getPublishedQuiz
+      parameters:
+        - {name: slug, in: path, required: true, schema: {type: string}}
+      responses:
+        '200':
+          description: Quiz jouable
+          content: {application/json: {schema: {$ref: '#/components/schemas/PublicQuiz'}}}
+        '401': {$ref: '#/components/responses/Unauthorized'}
+        '404': {$ref: '#/components/responses/NotFound'}
+  /v1/quizzes/{externalId}/attempts:
+    post:
+      summary: Ouvrir une tentative sur la version publiée
+      operationId: startQuizAttempt
+      parameters:
+        - {name: externalId, in: path, required: true, schema: {type: string}}
+        - {$ref: '#/components/parameters/IdempotencyKey'}
+      responses:
+        '201':
+          description: Tentative ouverte
+          content: {application/json: {schema: {$ref: '#/components/schemas/Attempt'}}}
+        '400': {$ref: '#/components/responses/BadRequest'}
+        '401': {$ref: '#/components/responses/Unauthorized'}
+        '404': {$ref: '#/components/responses/NotFound'}
+        '409': {$ref: '#/components/responses/Conflict'}
+  /v1/quiz-attempts/{attemptId}/responses/{questionId}:
+    put:
+      summary: Enregistrer la réponse d'un joueur
+      operationId: saveQuizResponse
+      parameters:
+        - {name: attemptId, in: path, required: true, schema: {type: string}}
+        - {name: questionId, in: path, required: true, schema: {type: string}}
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              additionalProperties: false
+              required: [selectedOptionIds]
+              properties:
+                selectedOptionIds: {type: array, minItems: 1, uniqueItems: true, items: {type: string}}
+      responses:
+        '200':
+          description: Réponse enregistrée sans révéler la correction
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [attemptId, questionId, savedAt]
+                properties:
+                  attemptId: {type: string}
+                  questionId: {type: string}
+                  savedAt: {type: string, format: date-time}
+        '400': {$ref: '#/components/responses/BadRequest'}
+        '401': {$ref: '#/components/responses/Unauthorized'}
+        '403': {$ref: '#/components/responses/Forbidden'}
+        '404': {$ref: '#/components/responses/NotFound'}
+        '409': {$ref: '#/components/responses/Conflict'}
+  /v1/quiz-attempts/{attemptId}/submit:
+    post:
+      summary: Corriger une tentative et appliquer la progression
+      operationId: submitQuizAttempt
+      parameters:
+        - {name: attemptId, in: path, required: true, schema: {type: string}}
+        - {$ref: '#/components/parameters/IdempotencyKey'}
+      responses:
+        '200':
+          description: Résultat calculé côté serveur
+          content: {application/json: {schema: {$ref: '#/components/schemas/AttemptResult'}}}
+        '400': {$ref: '#/components/responses/BadRequest'}
+        '401': {$ref: '#/components/responses/Unauthorized'}
+        '403': {$ref: '#/components/responses/Forbidden'}
+        '404': {$ref: '#/components/responses/NotFound'}
+        '409': {$ref: '#/components/responses/Conflict'}
+  /v1/players/me/progress:
+    get:
+      summary: Lire le niveau et les maîtrises du joueur courant
+      operationId: getMyProgress
+      responses:
+        '200':
+          description: Progression pseudonyme
+          content: {application/json: {schema: {$ref: '#/components/schemas/PlayerProgress'}}}
+        '401': {$ref: '#/components/responses/Unauthorized'}
+        '404': {$ref: '#/components/responses/NotFound'}
+components:
+  securitySchemes:
+    bearerAuth: {type: http, scheme: bearer, bearerFormat: JWT}
+  parameters:
+    IdempotencyKey:
+      name: Idempotency-Key
+      in: header
+      required: true
+      schema: {type: string, minLength: 16, maxLength: 128}
+  responses:
+    BadRequest: {description: Requête ou réponse invalide, content: {application/json: {schema: {$ref: '#/components/schemas/Error'}}}}
+    Unauthorized: {description: Authentification joueur requise, content: {application/json: {schema: {$ref: '#/components/schemas/Error'}}}}
+    Forbidden: {description: Tentative appartenant à un autre joueur, content: {application/json: {schema: {$ref: '#/components/schemas/Error'}}}}
+    NotFound: {description: "Quiz publié, tentative ou profil absent", content: {application/json: {schema: {$ref: '#/components/schemas/Error'}}}}
+    Conflict: {description: Tentative déjà soumise ou clé d'idempotence en conflit, content: {application/json: {schema: {$ref: '#/components/schemas/Error'}}}}
+  schemas:
+    QuizOption:
+      type: object
+      required: [id, text]
+      properties:
+        id: {type: string}
+        text: {type: string}
+    QuizQuestion:
+      type: object
+      required: [id, type, prompt, difficulty, points, options]
+      properties:
+        id: {type: string}
+        type: {type: string, enum: [SINGLE_CHOICE, MULTIPLE_CHOICE, TRUE_FALSE, SOURCE_CLASSIFICATION]}
+        prompt: {type: string}
+        difficulty: {type: integer, minimum: 1, maximum: 5}
+        points: {type: integer, minimum: 1}
+        options: {type: array, items: {$ref: '#/components/schemas/QuizOption'}}
+    PublicQuiz:
+      type: object
+      required: [id, slug, version, subjectId, title, passingScorePercent, questions]
+      properties:
+        id: {type: string}
+        slug: {type: string}
+        version: {type: integer, minimum: 1}
+        subjectId: {type: string}
+        title: {type: string}
+        description: {type: string}
+        passingScorePercent: {type: integer, minimum: 0, maximum: 100}
+        questions: {type: array, items: {$ref: '#/components/schemas/QuizQuestion'}}
+    Attempt:
+      type: object
+      required: [id, quizId, quizVersion, status, startedAt]
+      properties:
+        id: {type: string}
+        quizId: {type: string}
+        quizVersion: {type: integer}
+        status: {type: string, enum: [STARTED, SUBMITTED, ABANDONED, INVALIDATED]}
+        startedAt: {type: string, format: date-time}
+    QuestionResult:
+      type: object
+      required: [questionId, isCorrect, awardedPoints, correctOptionIds, explanation, citations]
+      properties:
+        questionId: {type: string}
+        isCorrect: {type: boolean}
+        awardedPoints: {type: integer}
+        correctOptionIds: {type: array, items: {type: string}}
+        explanation: {type: string}
+        citations:
+          type: array
+          items:
+            type: object
+            required: [sourceId, locator]
+            properties:
+              sourceId: {type: string}
+              locator: {type: string}
+    AttemptResult:
+      type: object
+      required: [attemptId, scorePoints, maxPoints, scorePercent, passed, earnedXp, totalXp, level, results]
+      properties:
+        attemptId: {type: string}
+        scorePoints: {type: integer}
+        maxPoints: {type: integer}
+        scorePercent: {type: number, minimum: 0, maximum: 100}
+        passed: {type: boolean}
+        earnedXp: {type: integer, minimum: 0}
+        totalXp: {type: integer, minimum: 0}
+        level: {type: integer, minimum: 1}
+        masteryUpdates:
+          type: array
+          items:
+            type: object
+            required: [subjectId, masteryPercent]
+            properties:
+              subjectId: {type: string}
+              masteryPercent: {type: number, minimum: 0, maximum: 100}
+        results: {type: array, items: {$ref: '#/components/schemas/QuestionResult'}}
+    PlayerProgress:
+      type: object
+      required: [totalXp, level, topics, achievements]
+      properties:
+        totalXp: {type: integer, minimum: 0}
+        level: {type: integer, minimum: 1}
+        topics:
+          type: array
+          items:
+            type: object
+            required: [subjectId, masteryPercent, attemptsCount, passedQuizzes, earnedXp]
+            properties:
+              subjectId: {type: string}
+              masteryPercent: {type: number, minimum: 0, maximum: 100}
+              attemptsCount: {type: integer, minimum: 0}
+              passedQuizzes: {type: integer, minimum: 0}
+              earnedXp: {type: integer, minimum: 0}
+        achievements:
+          type: array
+          items:
+            type: object
+            required: [code, title, awardedAt]
+            properties:
+              code: {type: string}
+              title: {type: string}
+              awardedAt: {type: string, format: date-time}
+    Error:
+      type: object
+      required: [code, message, requestId]
+      properties:
+        code: {type: string}
+        message: {type: string}
+        requestId: {type: string}
