@@ -351,6 +351,7 @@ model Source {
   canonicalUrl       String?
   archiveRef         String?
   status             SourceStatus
+  rightsStatus       RightsStatus        @default(UNKNOWN)
   reliabilityNote    String?             @db.Text
   metadata           Json?
   createdAt          DateTime            @default(now())

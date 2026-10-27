@@ -6,3 +6,4 @@
 | État indépendant du Congo, 1885–1908 | [dossier EIC](../05-periode-coloniale/etat-independant-du-congo/README.md) |
 | période coloniale et prolongements | [Kitawala](../05-periode-coloniale/kitawala/README.md), [Paul Panda Farnana](../12-personnages/paul-panda-farnana/README.md) |
 | thèmes transversaux | [kinande](../11-themes-transversaux/langues/kinande/README.md), [kihunde](../11-themes-transversaux/langues/kihunde/README.md) |
+| chronologie couvrant plusieurs périodes | [lecture critique d'une chronologie institutionnelle de la RDC](../10-grands-evenements/chronologie-institutionnelle-rdc/README.md) |

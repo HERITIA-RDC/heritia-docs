@@ -1,3 +1,8 @@
+-- Extensions required by the schema and by Prisma shadow databases.
+CREATE EXTENSION IF NOT EXISTS vector;
+CREATE EXTENSION IF NOT EXISTS pg_trgm;
+CREATE EXTENSION IF NOT EXISTS unaccent;
+
 -- CreateEnum
 CREATE TYPE "NodeType" AS ENUM ('TOPIC', 'PERSON', 'PLACE', 'ORGANIZATION', 'EVENT', 'PERIOD', 'LANGUAGE', 'HERITAGE_ITEM', 'PRACTICE', 'CONCEPT', 'MOVEMENT', 'POLITICAL_ENTITY');
 

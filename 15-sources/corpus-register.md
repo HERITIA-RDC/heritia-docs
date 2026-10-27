@@ -1,6 +1,6 @@
 # Registre du corpus — lot initial
 
-Date d'inventaire : 2026-10-24. Périmètre : 27 fichiers, dont 5 paires de doublons binaires ; 22 contenus uniques.
+Date d'inventaire : 2026-10-24. Périmètre : 27 fichiers, dont 5 paires de doublons binaires et 22 contenus uniques, auxquels s'ajoute 1 page web consultée directement.
 
 ## Références structurantes
 
@@ -42,6 +42,12 @@ Date d'inventaire : 2026-10-24. Périmètre : 27 fichiers, dont 5 paires de doub
 |---|---|---|---|
 | `MED-EIC-MAP-WEBP` | `1885_c3a9tatindc3a9pendantducongo_map1.webp` | inventorié | identifier origine, date, cartographe et licence avant publication |
 | `MED-ROYAUME-KONGO-VIDEO` | `royaume kongo avant la colonisation I Ce qu'on ne.mp4` | `needs_transcription` | relever auteur, URL, date, licence et produire une transcription horodatée |
+
+## Pages web consultées directement
+
+| ID | Page | État | Usage et limite |
+|---|---|---|---|
+| `SRC-AMBARDC-2023-HISTOIRE-RDC` | Ambassade de la RDC aux Pays-Bas, « République Démocratique du Congo » | `partially_analyzed` | récit institutionnel synthétique couvrant plusieurs périodes ; page sans bibliographie détaillée, donc chaque fait historique doit être corroboré avant validation |
 
 ## Doublons binaires
 

@@ -1,0 +1,164 @@
+{
+  "schemaVersion": "1.0.0",
+  "sourceRevision": "example-ambardc-2026-10-24",
+  "nodes": [
+    {
+      "externalId": "KN-CHRONOLOGIE-INSTITUTIONNELLE-RDC",
+      "slug": "chronologie-institutionnelle-rdc",
+      "type": "TOPIC",
+      "title": "Chronologie institutionnelle de la RDC — lecture critique d'une page d'ambassade",
+      "summary": "Lecture critique d'une chronologie publiée par l'Ambassade de la RDC aux Pays-Bas.",
+      "status": "NEEDS_REVIEW",
+      "locale": "fr-CD",
+      "metadata": {
+        "sourcePath": "10-grands-evenements/chronologie-institutionnelle-rdc/README.md",
+        "primarySourceId": "SRC-AMBARDC-2023-HISTOIRE-RDC"
+      },
+      "blocks": [
+        {
+          "externalId": "BLK-CHRONO-AMBARDC-RESUME",
+          "key": "summary",
+          "title": "Résumé vérifié",
+          "order": 1,
+          "body": "La page organise l'histoire de la RDC en grandes séquences, mais ses repères restent à corroborer faute de bibliographie détaillée.",
+          "status": "NEEDS_REVIEW"
+        },
+        {
+          "externalId": "BLK-CHRONO-AMBARDC-LIMITES",
+          "key": "verification",
+          "title": "Statut et limites",
+          "order": 2,
+          "body": "La provenance institutionnelle est établie ; la validation historique doit être menée affirmation par affirmation.",
+          "status": "NEEDS_REVIEW"
+        }
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "externalId": "SRC-AMBARDC-2023-HISTOIRE-RDC",
+      "type": "WEB_PAGE",
+      "title": "République Démocratique du Congo",
+      "creators": ["Ambassade de la République démocratique du Congo près le Royaume des Pays-Bas"],
+      "publisher": "Ambassade de la République démocratique du Congo près le Royaume des Pays-Bas",
+      "publishedYear": 2023,
+      "publishedDate": "2023-11-01",
+      "modifiedAtLocal": "2024-11-25T14:42:59",
+      "language": "fr",
+      "canonicalUrl": "https://ambardc.nl/rdc/",
+      "retrievedAt": "2026-10-24T15:51:18Z",
+      "rightsStatus": "COPYRIGHTED",
+      "status": "PARTIALLY_ANALYZED",
+      "reliabilityNote": "Source institutionnelle secondaire sans bibliographie détaillée ; les faits historiques doivent être corroborés.",
+      "metadata": {
+        "wordpressPageId": 94,
+        "publishedAtLocal": "2023-11-01T15:22:44",
+        "sourceTimeZone": "not_provided_by_wordpress_api",
+        "retrieval": {
+          "httpStatus": 200,
+          "contentType": "text/html; charset=UTF-8",
+          "etag": "1872-1792848997;;;",
+          "byteSize": 90681,
+          "sha256": "2d3830310849dc6e443257953a14ebd7dd4bfe19a64e2f244f5769d35ea65b65",
+          "stored": false
+        }
+      },
+      "assets": []
+    }
+  ],
+  "claims": [
+    {
+      "externalId": "CLM-CHRONO-AMBARDC-001",
+      "nodeId": "KN-CHRONOLOGIE-INSTITUTIONNELLE-RDC",
+      "kind": "FACT",
+      "text": "La page est publiée par l'Ambassade de la RDC aux Pays-Bas et son API WordPress l'identifie comme la page 94.",
+      "confidence": "HIGH",
+      "status": "NEEDS_REVIEW",
+      "citations": [{"sourceId": "SRC-AMBARDC-2023-HISTOIRE-RDC", "locator": "Page et API WordPress, consultées le 2026-10-24"}]
+    },
+    {
+      "externalId": "CLM-CHRONO-AMBARDC-002",
+      "nodeId": "KN-CHRONOLOGIE-INSTITUTIONNELLE-RDC",
+      "kind": "FACT",
+      "text": "La page structure son récit en royaumes, explorations, période coloniale et période postcoloniale.",
+      "confidence": "HIGH",
+      "status": "NEEDS_REVIEW",
+      "citations": [{"sourceId": "SRC-AMBARDC-2023-HISTOIRE-RDC", "locator": "Titres des sections A à D, consultés le 2026-10-24"}]
+    },
+    {
+      "externalId": "CLM-CHRONO-AMBARDC-003",
+      "nodeId": "KN-CHRONOLOGIE-INSTITUTIONNELLE-RDC",
+      "kind": "NEEDS_VERIFICATION",
+      "text": "La page situe la période coloniale belge entre 1908 et juin 1960.",
+      "confidence": "MEDIUM",
+      "status": "NEEDS_REVIEW",
+      "citations": [{"sourceId": "SRC-AMBARDC-2023-HISTOIRE-RDC", "locator": "Section C, consultée le 2026-10-24"}]
+    },
+    {
+      "externalId": "CLM-CHRONO-AMBARDC-004",
+      "nodeId": "KN-CHRONOLOGIE-INSTITUTIONNELLE-RDC",
+      "kind": "NEEDS_VERIFICATION",
+      "text": "La page date l'indépendance du Congo du 30 juin 1960 et associe Joseph Kasa-Vubu à la présidence et Patrice Lumumba à la fonction de Premier ministre.",
+      "confidence": "MEDIUM",
+      "status": "NEEDS_REVIEW",
+      "citations": [{"sourceId": "SRC-AMBARDC-2023-HISTOIRE-RDC", "locator": "Section D, sous-section 1, consultée le 2026-10-24"}]
+    },
+    {
+      "externalId": "CLM-CHRONO-AMBARDC-005",
+      "nodeId": "KN-CHRONOLOGIE-INSTITUTIONNELLE-RDC",
+      "kind": "NEEDS_VERIFICATION",
+      "text": "La page place l'accession de Mobutu au pouvoir au 24 novembre 1965 et le changement de nom du pays en Zaïre en 1971.",
+      "confidence": "MEDIUM",
+      "status": "NEEDS_REVIEW",
+      "citations": [{"sourceId": "SRC-AMBARDC-2023-HISTOIRE-RDC", "locator": "Section D, sous-section 2, consultée le 2026-10-24"}]
+    },
+    {
+      "externalId": "CLM-CHRONO-AMBARDC-006",
+      "nodeId": "KN-CHRONOLOGIE-INSTITUTIONNELLE-RDC",
+      "kind": "NEEDS_VERIFICATION",
+      "text": "La page place la prise du pouvoir par Laurent-Désiré Kabila et le retour au nom République démocratique du Congo au 17 mai 1997.",
+      "confidence": "MEDIUM",
+      "status": "NEEDS_REVIEW",
+      "citations": [{"sourceId": "SRC-AMBARDC-2023-HISTOIRE-RDC", "locator": "Section D, sous-section 3, consultée le 2026-10-24"}]
+    },
+    {
+      "externalId": "CLM-CHRONO-AMBARDC-007",
+      "nodeId": "KN-CHRONOLOGIE-INSTITUTIONNELLE-RDC",
+      "kind": "NEEDS_VERIFICATION",
+      "text": "La page date la promulgation de la Constitution de la Troisième République du 18 février 2006.",
+      "confidence": "MEDIUM",
+      "status": "NEEDS_REVIEW",
+      "citations": [{"sourceId": "SRC-AMBARDC-2023-HISTOIRE-RDC", "locator": "Section D, sous-section 3, consultée le 2026-10-24"}]
+    },
+    {
+      "externalId": "CLM-CHRONO-AMBARDC-008",
+      "nodeId": "KN-CHRONOLOGIE-INSTITUTIONNELLE-RDC",
+      "kind": "NEEDS_VERIFICATION",
+      "text": "La page présente Félix-Antoine Tshisekedi comme président depuis le 24 janvier 2019.",
+      "confidence": "MEDIUM",
+      "status": "NEEDS_REVIEW",
+      "citations": [{"sourceId": "SRC-AMBARDC-2023-HISTOIRE-RDC", "locator": "Section D, sous-section 4, consultée le 2026-10-24"}]
+    }
+  ],
+  "relations": [
+    {
+      "externalId": "REL-CHRONO-AMBARDC-001",
+      "sourceNodeId": "KN-CHRONOLOGIE-INSTITUTIONNELLE-RDC",
+      "type": "DOCUMENTE",
+      "targetNodeId": "KN-ROYAUME-KONGO",
+      "confidence": "MEDIUM",
+      "status": "NEEDS_REVIEW",
+      "citations": [{"sourceId": "SRC-AMBARDC-2023-HISTOIRE-RDC", "locator": "Section A, consultée le 2026-10-24"}]
+    },
+    {
+      "externalId": "REL-CHRONO-AMBARDC-002",
+      "sourceNodeId": "KN-CHRONOLOGIE-INSTITUTIONNELLE-RDC",
+      "type": "DOCUMENTE",
+      "targetNodeId": "KN-ETAT-INDEPENDANT-CONGO",
+      "confidence": "MEDIUM",
+      "status": "NEEDS_REVIEW",
+      "citations": [{"sourceId": "SRC-AMBARDC-2023-HISTOIRE-RDC", "locator": "Section B, consultée le 2026-10-24"}]
+    }
+  ],
+  "quizzes": []
+}

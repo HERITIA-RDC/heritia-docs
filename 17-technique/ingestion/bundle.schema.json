@@ -57,9 +57,35 @@
         "type": {"type": "string"},
         "title": {"type": "string", "minLength": 1},
         "creators": {"type": "array", "items": {"type": "string"}},
+        "publisher": {"type": "string"},
         "publishedYear": {"type": "integer", "minimum": 1},
+        "publishedDate": {"type": "string", "format": "date"},
+        "modifiedAtLocal": {"type": "string"},
+        "language": {"type": "string"},
+        "canonicalUrl": {"type": "string", "format": "uri"},
+        "retrievedAt": {"type": "string", "format": "date-time"},
+        "rightsStatus": {"enum": ["UNKNOWN", "COPYRIGHTED", "PERMISSION_GRANTED", "PUBLIC_DOMAIN", "RESTRICTED"]},
         "status": {"type": "string"},
-        "reliabilityNote": {"type": "string"}
+        "reliabilityNote": {"type": "string"},
+        "metadata": {"type": "object"},
+        "assets": {"type": "array", "items": {"$ref": "#/$defs/sourceAsset"}}
+      }
+    },
+    "sourceAsset": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["sha256", "originalName", "mediaType", "byteSize", "rightsStatus", "isDuplicate"],
+      "properties": {
+        "sha256": {"type": "string", "pattern": "^[a-f0-9]{64}$"},
+        "originalName": {"type": "string", "minLength": 1},
+        "mediaType": {"type": "string", "minLength": 1},
+        "byteSize": {"type": "integer", "minimum": 0},
+        "pageCount": {"type": "integer", "minimum": 0},
+        "durationMs": {"type": "integer", "minimum": 0},
+        "localRef": {"type": "string"},
+        "storageKey": {"type": "string"},
+        "rightsStatus": {"enum": ["UNKNOWN", "COPYRIGHTED", "PERMISSION_GRANTED", "PUBLIC_DOMAIN", "RESTRICTED"]},
+        "isDuplicate": {"type": "boolean"}
       }
     },
     "citation": {

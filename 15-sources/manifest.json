@@ -1,8 +1,8 @@
 {
-  "schemaVersion": "1.0.0",
+  "schemaVersion": "1.1.0",
   "inventoryDate": "2026-10-24",
   "root": "E:/heritia-documents",
-  "namePolicy": "display-normalized; sha256 is the canonical file locator",
+  "namePolicy": "display-normalized; sha256 is the canonical file locator; canonicalUrl is the canonical web locator",
   "files": [
     {"name":"1885_c3a9tatindc3a9pendantducongo_map1.webp","size":73108,"sha256":"08daf1ef05cb8a87c77aaa7697ad5779dce64a0c0e37d1b379d41c0c340b263d","sourceId":"MED-EIC-MAP-WEBP","status":"inventory_only"},
     {"name":"Bahuchet-Mbuti-Dapper.pdf","size":414702,"sha256":"6fda4f48b48dd20059cb45e24e74b5aeaff034e66b2c2d637168fd39ee747134","sourceId":"SRC-BAHUCHET-1991-MBUTI","status":"analyzed"},
@@ -31,5 +31,35 @@
     {"name":"Les Fantômes du roi Léopold - Adam Hochschild.pdf","size":1476368,"sha256":"3fefccd3073455943733e0656f64b8d28a9c345c7b3774d202f1a6bce7609bde","sourceId":"SRC-HOCHSCHILD-2007-FANTOMES","status":"partially_analyzed"},
     {"name":"Unruly Ideas_ A History of Kitawala in Congo.pdf","size":2698973,"sha256":"925b1830d038e726f52178ef2e0001e1ed427ea57ef9eaf01aa808b2ceb24ffc","sourceId":"SRC-EGGERS-2023-KITAWALA","status":"partially_analyzed"},
     {"name":"Unruly Ideas_ A History of Kitawala in Congo (1).pdf","size":2698973,"sha256":"925b1830d038e726f52178ef2e0001e1ed427ea57ef9eaf01aa808b2ceb24ffc","sourceId":"SRC-EGGERS-2023-KITAWALA","status":"duplicate","duplicateOf":"Unruly Ideas_ A History of Kitawala in Congo.pdf"}
+  ],
+  "webPages": [
+    {
+      "sourceId": "SRC-AMBARDC-2023-HISTOIRE-RDC",
+      "title": "République Démocratique du Congo",
+      "pageSectionTitle": "Histoire de la République Démocratique du Congo",
+      "canonicalUrl": "https://ambardc.nl/rdc/",
+      "publisher": "Ambassade de la République démocratique du Congo près le Royaume des Pays-Bas",
+      "authorType": "institutional",
+      "language": "fr",
+      "publishedAtLocal": "2023-11-01T15:22:44",
+      "modifiedAtLocal": "2024-11-25T14:42:59",
+      "sourceTimeZone": "not_provided_by_wordpress_api",
+      "wordpressPageId": 94,
+      "status": "partially_analyzed",
+      "rightsStatus": "copyrighted",
+      "scope": "chronologie_generale_rdc",
+      "reliability": "official_institutional_secondary",
+      "reliabilityNote": "Page institutionnelle utile pour documenter un récit officiel synthétique. Elle ne fournit pas de bibliographie détaillée ; les faits historiques restent à corroborer indépendamment avant publication comme certitudes.",
+      "retrieval": {
+        "retrievedAt": "2026-10-24T15:51:18Z",
+        "httpStatus": 200,
+        "contentType": "text/html; charset=UTF-8",
+        "etag": "1872-1792848997;;;",
+        "byteSize": 90681,
+        "sha256": "2d3830310849dc6e443257953a14ebd7dd4bfe19a64e2f244f5769d35ea65b65",
+        "stored": false,
+        "storageNote": "Empreinte de la réponse HTML consultée ; aucun instantané intégral n'est conservé dans Git. Un archivage autorisé devra créer un SourceAsset séparé."
+      }
+    }
   ]
 }

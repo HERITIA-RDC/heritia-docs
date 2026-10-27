@@ -10,3 +10,5 @@ Les relations détaillées sont destinées au graphe ; cet index humain ne conse
 | communautés nande | `PARLE_LANGUE` | kinande | [langue](../11-themes-transversaux/langues/kinande/README.md) |
 | carte Lebègue de 1910 | `DOCUMENTE` | État indépendant du Congo | [carte](../14-patrimoine/cartes/carte-etat-independant-congo-1910.md) |
 | Paul Panda Farnana | `PARTICIPE_A` | mouvement panafricain | relation à vérifier dans des sources indépendantes |
+| chronologie institutionnelle de la RDC | `DOCUMENTE` | Royaume Kongo | [dossier transversal](../10-grands-evenements/chronologie-institutionnelle-rdc/README.md), section A de la source |
+| chronologie institutionnelle de la RDC | `DOCUMENTE` | État indépendant du Congo | [dossier transversal](../10-grands-evenements/chronologie-institutionnelle-rdc/README.md), section B de la source |

@@ -1,0 +1,108 @@
+{
+  "schemaVersion": "1.0.0",
+  "externalId": "QUIZ-CHRONO-AMBARDC-001",
+  "slug": "lire-une-source-institutionnelle",
+  "subjectId": "KN-CHRONOLOGIE-INSTITUTIONNELLE-RDC",
+  "title": "Lire une chronologie institutionnelle avec esprit critique",
+  "description": "Distinguer provenance officielle, structure documentaire et vérification historique.",
+  "locale": "fr-CD",
+  "status": "NEEDS_REVIEW",
+  "passingScorePercent": 70,
+  "progression": {
+    "baseXp": 20,
+    "firstPassBonusXp": 10,
+    "maxRepeatXp": 2,
+    "masteryTags": ["lecture-critique", "provenance", "chronologie-rdc"]
+  },
+  "learningObjectives": [
+    "Identifier la nature institutionnelle d'une source web.",
+    "Distinguer une affirmation attribuée d'un fait corroboré.",
+    "Comprendre pourquoi une date de consultation doit être conservée."
+  ],
+  "questions": [
+    {
+      "externalId": "QST-CHRONO-AMBARDC-001",
+      "type": "SOURCE_CLASSIFICATION",
+      "prompt": "Comment HERITIA classe-t-il cette page de l'ambassade ?",
+      "difficulty": 1,
+      "points": 10,
+      "claimIds": ["CLM-CHRONO-AMBARDC-001"],
+      "sourceIds": ["SRC-AMBARDC-2023-HISTOIRE-RDC"],
+      "options": [
+        {
+          "id": "source-primaire-exhaustive",
+          "text": "Une source primaire exhaustive",
+          "isCorrect": false,
+          "feedback": "La page propose une synthèse institutionnelle et n'est pas un dossier d'archives exhaustif."
+        },
+        {
+          "id": "source-institutionnelle-secondaire",
+          "text": "Une source institutionnelle secondaire",
+          "isCorrect": true,
+          "feedback": "L'organisme est clairement identifié, mais le contenu reste une synthèse sans bibliographie détaillée."
+        },
+        {
+          "id": "source-anonyme",
+          "text": "Une source anonyme",
+          "isCorrect": false,
+          "feedback": "La page est rattachée à l'Ambassade de la RDC aux Pays-Bas."
+        }
+      ],
+      "explanation": "L'origine officielle renseigne sur l'auteur institutionnel ; elle ne dispense pas de corroborer les affirmations historiques."
+    },
+    {
+      "externalId": "QST-CHRONO-AMBARDC-002",
+      "type": "SINGLE_CHOICE",
+      "prompt": "Pourquoi les dates historiques de cette page restent-elles en révision ?",
+      "difficulty": 2,
+      "points": 10,
+      "claimIds": ["CLM-CHRONO-AMBARDC-003", "CLM-CHRONO-AMBARDC-004"],
+      "sourceIds": ["SRC-AMBARDC-2023-HISTOIRE-RDC"],
+      "options": [
+        {
+          "id": "page-sans-bibliographie",
+          "text": "Parce que la page ne fournit pas de bibliographie détaillée et doit être recoupée",
+          "isCorrect": true,
+          "feedback": "La provenance est claire, mais la corroboration indépendante manque encore."
+        },
+        {
+          "id": "site-inaccessible",
+          "text": "Parce que le site est inaccessible",
+          "isCorrect": false,
+          "feedback": "La page répondait avec le statut HTTP 200 lors de la consultation."
+        },
+        {
+          "id": "langue-inconnue",
+          "text": "Parce que la langue de la page est inconnue",
+          "isCorrect": false,
+          "feedback": "La langue principale de la page analysée est le français."
+        }
+      ],
+      "explanation": "HERITIA sépare l'identification de la source de la validation indépendante de chaque affirmation."
+    },
+    {
+      "externalId": "QST-CHRONO-AMBARDC-003",
+      "type": "TRUE_FALSE",
+      "prompt": "Une page institutionnelle officielle suffit, à elle seule, pour rendre toutes ses affirmations historiques vérifiées.",
+      "difficulty": 2,
+      "points": 10,
+      "claimIds": ["CLM-CHRONO-AMBARDC-002"],
+      "sourceIds": ["SRC-AMBARDC-2023-HISTOIRE-RDC"],
+      "options": [
+        {
+          "id": "vrai",
+          "text": "Vrai",
+          "isCorrect": false,
+          "feedback": "Le caractère officiel établit la provenance, pas automatiquement l'exactitude exhaustive du récit."
+        },
+        {
+          "id": "faux",
+          "text": "Faux",
+          "isCorrect": true,
+          "feedback": "Les faits doivent encore être localisés, contextualisés et corroborés."
+        }
+      ],
+      "explanation": "La confiance est attribuée affirmation par affirmation et non globalement à toute une source."
+    }
+  ]
+}

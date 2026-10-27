@@ -270,6 +270,8 @@ Le SHA-256 est l'identifiant technique du fichier. Deux fichiers portant la mêm
 
 Le manifeste alimente `Source` et `SourceAsset`. Les résultats OCR ou transcriptions alimentent ensuite `ExtractionRun` et `ExtractedFragment`.
 
+Un exemple complet de page web, avec métadonnées HTTP, fiche de connaissance et projection d'ingestion, est disponible dans [`examples/ambardc-web-source-bundle.json`](examples/ambardc-web-source-bundle.json). Une réponse web non archivée conserve son empreinte dans `Source.metadata`; elle ne crée un `SourceAsset` que lorsqu'un instantané est réellement stocké.
+
 ### Création du Knowledge Bundle
 
 Le service d'import regroupe les fichiers Markdown et JSON dans un lot conforme à [`bundle.schema.json`](bundle.schema.json).
