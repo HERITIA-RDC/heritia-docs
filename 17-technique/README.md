@@ -22,6 +22,8 @@ Le site et le Gardien ne modifient jamais directement un contenu publié. Une co
 - [`ingestion/bundle.schema.json`](ingestion/bundle.schema.json) — schéma JSON inter-dépôts ;
 - [`api/openapi.yaml`](api/openapi.yaml) — API de lecture versionnée ;
 - [`api/admin-openapi.yaml`](api/admin-openapi.yaml) — brouillons, révisions, revues et publications Admin ;
+- [`api/admin-data-integration.md`](api/admin-data-integration.md) — architecture opérationnelle Admin → API → PostgreSQL et catalogue des routes ;
+- [`api/admin-data-openapi.yaml`](api/admin-data-openapi.yaml) — contrat OpenAPI réellement consommé par `heritia-admin` ;
 - [`api/gameplay-openapi.yaml`](api/gameplay-openapi.yaml) — quiz, tentatives et progression des joueurs ;
 - [`api/examples.md`](api/examples.md) — appels pour le Web et le Gardien ;
 - [`quiz/quiz.schema.json`](quiz/quiz.schema.json) — contrat des quiz sourcés ;

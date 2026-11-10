@@ -5,7 +5,8 @@
 | Composant | Responsabilité | Écrit dans |
 |---|---|---|
 | `heritia-docs` | recherche, provenance et lots documentaires versionnés | Git |
-| HERITIA Admin | crée des brouillons, révise, approuve et choisit les canaux | révisions PostgreSQL immuables |
+| HERITIA Admin | interface les brouillons, workflows, expéditions et opérations de gouvernance | via `heritia-api`, jamais directement |
+| `heritia-api` | valide les requêtes, applique permissions et transactions, journalise les mutations | PostgreSQL via Prisma |
 | service d'ingestion | valide les lots Git et les transforme en révisions | PostgreSQL |
 | HERITIA Knowledge API | expose des lectures stables et citées | aucune donnée éditoriale |
 | HERITIA Web | affiche fiches, parcours, cartes et sources | cache applicatif éventuel |
@@ -52,6 +53,13 @@ Le modèle de langage ne reçoit pas par défaut les brouillons, les contenus re
 ### HERITIA Admin
 
 Admin travaille sur `EditorialItem` et `ContentRevision`. Une révision est immuable après soumission ; une correction produit une version suivante. `PublicationTarget` indique quelle révision alimente `WEB`, `GUARDIAN`, `GAMEPLAY` ou `ADMIN_PREVIEW`. `AdminAuditEvent` conserve les actions sensibles.
+
+L'intégration opérationnelle disponible aujourd'hui utilise les ressources
+`Contribution`, `Expedition`, `WorkflowEvent`, `Review`, `Publication` et les
+ressources de gouvernance de `heritia-api`. Elle est décrite dans
+[`api/admin-data-integration.md`](./api/admin-data-integration.md). Ce plan est
+le sas administratif persistant avant transformation vers le modèle de
+connaissance versionné décrit ci-dessus.
 
 ### Quiz et joueurs
 
