@@ -54,12 +54,12 @@ Le modèle de langage ne reçoit pas par défaut les brouillons, les contenus re
 
 Admin travaille sur `EditorialItem` et `ContentRevision`. Une révision est immuable après soumission ; une correction produit une version suivante. `PublicationTarget` indique quelle révision alimente `WEB`, `GUARDIAN`, `GAMEPLAY` ou `ADMIN_PREVIEW`. `AdminAuditEvent` conserve les actions sensibles.
 
-L'intégration opérationnelle disponible aujourd'hui utilise les ressources
-`Contribution`, `Expedition`, `WorkflowEvent`, `Review`, `Publication` et les
-ressources de gouvernance de `heritia-api`. Elle est décrite dans
-[`api/admin-data-integration.md`](./api/admin-data-integration.md). Ce plan est
-le sas administratif persistant avant transformation vers le modèle de
-connaissance versionné décrit ci-dessus.
+L’intégration opérationnelle écrit désormais directement les contributions,
+expéditions et autres ressources publiables dans `EditorialItem`,
+`ContentRevision`, `EditorialReview`, `PublicationTarget` et
+`AdminAuditEvent`. `heritia-api` reste l’unique serveur REST et la lecture
+publique ne suit que les cibles du canal `WEB`. Le fonctionnement effectif est
+décrit dans [`api/central-content-integration.md`](./api/central-content-integration.md).
 
 ### Quiz et joueurs
 

@@ -24,7 +24,15 @@ services:
       start_period: 10s
     security_opt:
       - no-new-privileges:true
+    networks:
+      heritia-content:
+        aliases:
+          - knowledge-postgres
 
 volumes:
   heritia-postgres18-data:
+
+networks:
+  heritia-content:
+    name: heritia-content
 

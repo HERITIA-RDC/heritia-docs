@@ -1,5 +1,10 @@
 # Intégration opérationnelle HERITIA Admin
 
+> Ce document décrit le premier raccordement opérationnel. Depuis l’intégration
+> centralisée, les contenus publiables utilisent directement les tables
+> éditoriales de la base Docs et l’API publique. La référence actuelle est
+> [`central-content-integration.md`](./central-content-integration.md).
+
 ## Statut et périmètre
 
 Ce document décrit l'intégration réellement implémentée entre l'interface
