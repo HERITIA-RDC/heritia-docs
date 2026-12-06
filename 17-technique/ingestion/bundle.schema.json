@@ -1,0 +1,131 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://heritia.local/schemas/knowledge-bundle.schema.json",
+  "title": "HERITIA Knowledge Bundle",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schemaVersion", "sourceRevision", "nodes", "sources", "claims", "relations", "quizzes"],
+  "properties": {
+    "schemaVersion": {"type": "string", "const": "1.0.0"},
+    "sourceRevision": {"type": "string", "minLength": 7},
+    "nodes": {"type": "array", "items": {"$ref": "#/$defs/node"}},
+    "sources": {"type": "array", "items": {"$ref": "#/$defs/source"}},
+    "claims": {"type": "array", "items": {"$ref": "#/$defs/claim"}},
+    "relations": {"type": "array", "items": {"$ref": "#/$defs/relation"}},
+    "quizzes": {"type": "array", "items": {"$ref": "https://heritia.local/schemas/quiz.schema.json"}}
+  },
+  "$defs": {
+    "publicationStatus": {"enum": ["DRAFT", "NEEDS_REVIEW", "VERIFIED", "CONTESTED", "ARCHIVED"]},
+    "confidence": {"enum": ["LOW", "MEDIUM", "HIGH"]},
+    "node": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["externalId", "slug", "type", "title", "status", "locale", "blocks"],
+      "properties": {
+        "externalId": {"type": "string", "pattern": "^KN-[A-Z0-9-]+$"},
+        "slug": {"type": "string", "pattern": "^[a-z0-9]+(?:-[a-z0-9]+)*$"},
+        "type": {"enum": ["TOPIC", "PERSON", "PLACE", "ORGANIZATION", "EVENT", "PERIOD", "LANGUAGE", "HERITAGE_ITEM", "PRACTICE", "CONCEPT", "MOVEMENT", "POLITICAL_ENTITY"]},
+        "title": {"type": "string", "minLength": 1},
+        "summary": {"type": "string"},
+        "status": {"$ref": "#/$defs/publicationStatus"},
+        "locale": {"type": "string", "default": "fr-CD"},
+        "metadata": {"type": "object"},
+        "blocks": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["externalId", "key", "title", "order", "body", "status"],
+            "properties": {
+              "externalId": {"type": "string"},
+              "key": {"type": "string"},
+              "title": {"type": "string"},
+              "order": {"type": "integer", "minimum": 1},
+              "body": {"type": "string"},
+              "status": {"$ref": "#/$defs/publicationStatus"}
+            }
+          }
+        }
+      }
+    },
+    "source": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["externalId", "type", "title", "creators", "status"],
+      "properties": {
+        "externalId": {"type": "string", "pattern": "^(SRC|MED)-[A-Z0-9-]+$"},
+        "type": {"type": "string"},
+        "title": {"type": "string", "minLength": 1},
+        "creators": {"type": "array", "items": {"type": "string"}},
+        "publisher": {"type": "string"},
+        "publishedYear": {"type": "integer", "minimum": 1},
+        "publishedDate": {"type": "string", "format": "date"},
+        "modifiedAtLocal": {"type": "string"},
+        "language": {"type": "string"},
+        "canonicalUrl": {"type": "string", "format": "uri"},
+        "retrievedAt": {"type": "string", "format": "date-time"},
+        "rightsStatus": {"enum": ["UNKNOWN", "COPYRIGHTED", "PERMISSION_GRANTED", "PUBLIC_DOMAIN", "RESTRICTED"]},
+        "status": {"type": "string"},
+        "reliabilityNote": {"type": "string"},
+        "metadata": {"type": "object"},
+        "assets": {"type": "array", "items": {"$ref": "#/$defs/sourceAsset"}}
+      }
+    },
+    "sourceAsset": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["sha256", "originalName", "mediaType", "byteSize", "rightsStatus", "isDuplicate"],
+      "properties": {
+        "sha256": {"type": "string", "pattern": "^[a-f0-9]{64}$"},
+        "originalName": {"type": "string", "minLength": 1},
+        "mediaType": {"type": "string", "minLength": 1},
+        "byteSize": {"type": "integer", "minimum": 0},
+        "pageCount": {"type": "integer", "minimum": 0},
+        "durationMs": {"type": "integer", "minimum": 0},
+        "localRef": {"type": "string"},
+        "storageKey": {"type": "string"},
+        "rightsStatus": {"enum": ["UNKNOWN", "COPYRIGHTED", "PERMISSION_GRANTED", "PUBLIC_DOMAIN", "RESTRICTED"]},
+        "isDuplicate": {"type": "boolean"}
+      }
+    },
+    "citation": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["sourceId", "locator"],
+      "properties": {
+        "sourceId": {"type": "string", "pattern": "^(SRC|MED)-[A-Z0-9-]+$"},
+        "locator": {"type": "string", "minLength": 1},
+        "note": {"type": "string"}
+      }
+    },
+    "claim": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["externalId", "nodeId", "kind", "text", "confidence", "status", "citations"],
+      "properties": {
+        "externalId": {"type": "string", "pattern": "^CLM-[A-Z0-9-]+$"},
+        "nodeId": {"type": "string", "pattern": "^KN-[A-Z0-9-]+$"},
+        "kind": {"enum": ["FACT", "INTERPRETATION", "TESTIMONY", "HYPOTHESIS", "APPROXIMATE_DATE", "CONTRADICTION", "UNKNOWN", "NEEDS_VERIFICATION"]},
+        "text": {"type": "string", "minLength": 1},
+        "confidence": {"$ref": "#/$defs/confidence"},
+        "status": {"$ref": "#/$defs/publicationStatus"},
+        "citations": {"type": "array", "minItems": 1, "items": {"$ref": "#/$defs/citation"}}
+      }
+    },
+    "relation": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["externalId", "sourceNodeId", "type", "targetNodeId", "confidence", "status", "citations"],
+      "properties": {
+        "externalId": {"type": "string", "pattern": "^REL-[A-Z0-9-]+$"},
+        "sourceNodeId": {"type": "string", "pattern": "^KN-[A-Z0-9-]+$"},
+        "type": {"type": "string", "pattern": "^[A-Z][A-Z0-9_]+$"},
+        "targetNodeId": {"type": "string", "pattern": "^KN-[A-Z0-9-]+$"},
+        "confidence": {"$ref": "#/$defs/confidence"},
+        "status": {"$ref": "#/$defs/publicationStatus"},
+        "citations": {"type": "array", "minItems": 1, "items": {"$ref": "#/$defs/citation"}}
+      }
+    }
+  }
+}
+

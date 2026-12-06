@@ -1,0 +1,75 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://heritia.local/schemas/source-manifest.schema.json",
+  "title": "HERITIA Source Manifest",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schemaVersion", "inventoryDate", "namePolicy", "files", "webPages"],
+  "properties": {
+    "schemaVersion": {"const": "1.1.0"},
+    "inventoryDate": {"type": "string", "format": "date"},
+    "root": {"type": "string"},
+    "namePolicy": {"type": "string", "minLength": 1},
+    "files": {"type": "array", "items": {"$ref": "#/$defs/file"}},
+    "webPages": {"type": "array", "items": {"$ref": "#/$defs/webPage"}}
+  },
+  "$defs": {
+    "sourceId": {"type": "string", "pattern": "^(SRC|MED)-[A-Z0-9-]+$"},
+    "status": {
+      "enum": ["inventory_only", "partially_analyzed", "analyzed", "metadata_analyzed", "metadata_only", "needs_ocr", "needs_transcription", "research_lead_only", "out_of_scope", "excluded_as_evidence", "duplicate", "archived"]
+    },
+    "sha256": {"type": "string", "pattern": "^[a-f0-9]{64}$"},
+    "file": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["name", "size", "sha256", "sourceId", "status"],
+      "properties": {
+        "name": {"type": "string", "minLength": 1},
+        "size": {"type": "integer", "minimum": 0},
+        "sha256": {"$ref": "#/$defs/sha256"},
+        "sourceId": {"$ref": "#/$defs/sourceId"},
+        "status": {"$ref": "#/$defs/status"},
+        "duplicateOf": {"type": "string", "minLength": 1}
+      }
+    },
+    "retrieval": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["retrievedAt", "httpStatus", "contentType", "byteSize", "sha256", "stored", "storageNote"],
+      "properties": {
+        "retrievedAt": {"type": "string", "format": "date-time"},
+        "httpStatus": {"type": "integer", "minimum": 100, "maximum": 599},
+        "contentType": {"type": "string", "minLength": 1},
+        "etag": {"type": "string"},
+        "byteSize": {"type": "integer", "minimum": 0},
+        "sha256": {"$ref": "#/$defs/sha256"},
+        "stored": {"type": "boolean"},
+        "storageNote": {"type": "string", "minLength": 1}
+      }
+    },
+    "webPage": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["sourceId", "title", "pageSectionTitle", "canonicalUrl", "publisher", "authorType", "language", "status", "rightsStatus", "scope", "reliability", "reliabilityNote", "retrieval"],
+      "properties": {
+        "sourceId": {"$ref": "#/$defs/sourceId"},
+        "title": {"type": "string", "minLength": 1},
+        "pageSectionTitle": {"type": "string", "minLength": 1},
+        "canonicalUrl": {"type": "string", "format": "uri"},
+        "publisher": {"type": "string", "minLength": 1},
+        "authorType": {"enum": ["personal", "institutional", "unknown"]},
+        "language": {"type": "string", "minLength": 2},
+        "publishedAtLocal": {"type": "string"},
+        "modifiedAtLocal": {"type": "string"},
+        "sourceTimeZone": {"type": "string"},
+        "wordpressPageId": {"type": "integer", "minimum": 1},
+        "status": {"$ref": "#/$defs/status"},
+        "rightsStatus": {"enum": ["unknown", "copyrighted", "permission_granted", "public_domain", "restricted"]},
+        "scope": {"type": "string", "minLength": 1},
+        "reliability": {"type": "string", "minLength": 1},
+        "reliabilityNote": {"type": "string", "minLength": 1},
+        "retrieval": {"$ref": "#/$defs/retrieval"}
+      }
+    }
+  }
+}

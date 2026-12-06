@@ -257,7 +257,8 @@ heritia-docs/
 │   ├── classification.md
 │   ├── naming-conventions.md
 │   ├── quality-control.md
-│   └── adventure-model.md
+│   ├── adventure-model.md
+│   └── extraction-publication-workflow.md
 │
 ├── 01-prehistoire/
 │
@@ -296,15 +297,21 @@ heritia-docs/
 │   ├── temoignages/
 │   └── sites-web/
 │
-└── 16-index/
+├── 16-index/
     ├── people.md
     ├── places.md
     ├── events.md
     ├── periods.md
     ├── heritage.md
     └── relationships.md
-00 — Guides
+│
+└── 17-technique/
+    ├── api/
+    ├── database/
+    └── ingestion/
 ```
+
+# 00 — Guides
 
 Le dossier 00-guides contient les règles communes à toute l'équipe.
 
@@ -381,7 +388,7 @@ transmission des savoirs ;
 
 Ces sujets doivent être regroupés dans 11-themes-transversaux.
 ```
-312 — Personnages
+# 12 — Personnages
 
 Ce dossier permet de retrouver les personnes importantes pour la mémoire HERITIA.
 ```
@@ -479,6 +486,16 @@ les relations.
 Les index ne remplacent pas les dossiers de connaissances.
 
 Ils servent à faciliter la navigation et la recherche.
+
+# 17 — Intégration technique
+
+Ce dossier isole les contrats d'échange des contenus : architecture de publication, API versionnée, projection PostgreSQL/Prisma et environnement Docker. Il ne remplace pas les dépôts applicatifs. Les contenus créés dans HERITIA Admin sont conservés comme révisions immuables et auditées ; aucun écran ne modifie silencieusement un contenu publié.
+
+Les deux chemins d'entrée — depuis les fichiers de ce dépôt et depuis HERITIA Admin — jusqu'à la base et aux produits sont documentés dans [`17-technique/ingestion/entree-depuis-le-depot.md`](17-technique/ingestion/entree-depuis-le-depot.md).
+
+Le démarrage local complet de PostgreSQL, Docker et Prisma est documenté dans [`17-technique/database/DEMARRAGE-LOCAL.md`](17-technique/database/DEMARRAGE-LOCAL.md).
+
+Le contrat métier des comptes Web, des joueurs et des affiliations institutionnelles est documenté dans [`17-technique/api/utilisateurs-joueurs-affiliations.md`](17-technique/api/utilisateurs-joueurs-affiliations.md).
 
 Structure d'un sujet
 
@@ -788,3 +805,6 @@ Pour toute demande d'autorisation ou de partenariat : [contact@heritia.org](mail
 
 **Copyright © 2026 HERITIA. Tous droits réservés.**
 
+La structure et les règles documentaires sont progressivement établies afin d'assurer une base cohérente, fiable et évolutive pour l'ensemble du projet HERITIA.
+
+Le lot initial inventorié le 24 octobre 2026 est décrit dans [`15-sources/corpus-register.md`](15-sources/corpus-register.md). Les premières fiches intégrées sont volontairement marquées selon leur niveau réel de vérification ; un fichier recensé ou partiellement lu n'est jamais présenté comme intégralement traité.

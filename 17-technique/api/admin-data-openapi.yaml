@@ -1,0 +1,314 @@
+openapi: 3.1.0
+info:
+  title: HERITIA Admin Operational Data API
+  version: 1.0.0
+  description: Contrat consommé par heritia-admin. Authentification et Player sont hors périmètre.
+servers:
+  - url: http://localhost:3000/api/v1
+tags:
+  - {name: Contributions}
+  - {name: Expeditions}
+  - {name: Governance}
+  - {name: Institutions}
+paths:
+  /admin/contributions:
+    get:
+      tags: [Contributions]
+      summary: Lister et filtrer les contributions
+      parameters:
+        - {$ref: '#/components/parameters/Page'}
+        - {$ref: '#/components/parameters/PageSize'}
+        - {$ref: '#/components/parameters/Status'}
+        - {$ref: '#/components/parameters/WorkspaceId'}
+        - {$ref: '#/components/parameters/Search'}
+      responses: {'200': {$ref: '#/components/responses/Success'}, '400': {$ref: '#/components/responses/Error'}}
+    post:
+      tags: [Contributions]
+      summary: Créer une contribution
+      requestBody: {$ref: '#/components/requestBodies/CreateResource'}
+      responses: {'201': {$ref: '#/components/responses/Created'}, '400': {$ref: '#/components/responses/Error'}, '403': {$ref: '#/components/responses/Error'}}
+  /admin/contributions/{id}:
+    parameters: [{$ref: '#/components/parameters/Id'}]
+    get:
+      tags: [Contributions]
+      summary: Lire une contribution et son historique
+      responses: {'200': {$ref: '#/components/responses/Success'}, '404': {$ref: '#/components/responses/Error'}}
+    patch:
+      tags: [Contributions]
+      summary: Mettre à jour une contribution avec verrou optimiste
+      requestBody: {$ref: '#/components/requestBodies/UpdateResource'}
+      responses: {'200': {$ref: '#/components/responses/Success'}, '400': {$ref: '#/components/responses/Error'}, '403': {$ref: '#/components/responses/Error'}, '409': {$ref: '#/components/responses/Error'}}
+  /admin/contributions/{id}/{transition}:
+    parameters:
+      - {$ref: '#/components/parameters/Id'}
+      - {$ref: '#/components/parameters/Transition'}
+    post:
+      tags: [Contributions]
+      summary: Appliquer une transition de workflow
+      requestBody: {$ref: '#/components/requestBodies/TransitionBody'}
+      responses: {'200': {$ref: '#/components/responses/Success'}, '400': {$ref: '#/components/responses/Error'}, '403': {$ref: '#/components/responses/Error'}, '404': {$ref: '#/components/responses/Error'}, '409': {$ref: '#/components/responses/Error'}}
+  /admin/contributions/{id}/restore:
+    parameters: [{$ref: '#/components/parameters/Id'}]
+    post:
+      tags: [Contributions]
+      summary: Restaurer une contribution archivée
+      requestBody: {$ref: '#/components/requestBodies/TransitionBody'}
+      responses: {'200': {$ref: '#/components/responses/Success'}, '409': {$ref: '#/components/responses/Error'}}
+  /admin/expeditions:
+    get:
+      tags: [Expeditions]
+      summary: Lister et filtrer les expéditions
+      parameters:
+        - {$ref: '#/components/parameters/Page'}
+        - {$ref: '#/components/parameters/PageSize'}
+        - {$ref: '#/components/parameters/Status'}
+        - {$ref: '#/components/parameters/WorkspaceId'}
+        - {$ref: '#/components/parameters/Search'}
+      responses: {'200': {$ref: '#/components/responses/Success'}}
+    post:
+      tags: [Expeditions]
+      summary: Créer une expédition
+      requestBody: {$ref: '#/components/requestBodies/CreateResource'}
+      responses: {'201': {$ref: '#/components/responses/Created'}, '400': {$ref: '#/components/responses/Error'}}
+  /admin/expeditions/{id}:
+    parameters: [{$ref: '#/components/parameters/Id'}]
+    get:
+      tags: [Expeditions]
+      summary: Lire une expédition complète
+      responses: {'200': {$ref: '#/components/responses/Success'}, '404': {$ref: '#/components/responses/Error'}}
+    patch:
+      tags: [Expeditions]
+      summary: Mettre à jour une expédition avec verrou optimiste
+      requestBody: {$ref: '#/components/requestBodies/UpdateResource'}
+      responses: {'200': {$ref: '#/components/responses/Success'}, '400': {$ref: '#/components/responses/Error'}, '409': {$ref: '#/components/responses/Error'}}
+  /admin/expeditions/{id}/{transition}:
+    parameters:
+      - {$ref: '#/components/parameters/Id'}
+      - {$ref: '#/components/parameters/Transition'}
+    post:
+      tags: [Expeditions]
+      summary: Appliquer une transition d'expédition
+      requestBody: {$ref: '#/components/requestBodies/TransitionBody'}
+      responses: {'200': {$ref: '#/components/responses/Success'}, '400': {$ref: '#/components/responses/Error'}, '403': {$ref: '#/components/responses/Error'}, '409': {$ref: '#/components/responses/Error'}}
+  /admin/messages:
+    get:
+      tags: [Governance]
+      summary: Lister les messages accessibles
+      parameters:
+        - {$ref: '#/components/parameters/UserId'}
+        - {$ref: '#/components/parameters/WorkspaceIds'}
+        - {name: box, in: query, schema: {type: string, enum: [all, inbox, sent, archived, important], default: all}}
+        - {$ref: '#/components/parameters/Page'}
+        - {$ref: '#/components/parameters/PageSize'}
+      responses: {'200': {$ref: '#/components/responses/Success'}}
+    post:
+      tags: [Governance]
+      summary: Envoyer un message, notifier et auditer
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              allOf:
+                - {$ref: '#/components/schemas/ActorEnvelope'}
+                - type: object
+                  required: [recipientIds, recipientNames, subject, body, priority]
+                  properties:
+                    recipientIds: {type: array, minItems: 1, maxItems: 100, items: {type: string}}
+                    recipientNames: {type: array, minItems: 1, maxItems: 100, items: {type: string}}
+                    subject: {type: string, minLength: 1, maxLength: 300}
+                    body: {type: string, minLength: 1, maxLength: 50000}
+                    priority: {type: string, enum: [NORMAL, HIGH, URGENT]}
+                    threadId: {type: string}
+                    parentMessageId: {type: string}
+                    relatedResource: {type: string}
+      responses: {'201': {$ref: '#/components/responses/Created'}, '400': {$ref: '#/components/responses/Error'}}
+  /admin/messages/{id}/{state}:
+    parameters:
+      - {$ref: '#/components/parameters/Id'}
+      - {name: state, in: path, required: true, schema: {type: string, enum: [read, important, archive]}}
+    post:
+      tags: [Governance]
+      summary: Modifier l'état personnel d'un message
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: {type: object, required: [userId], properties: {userId: {type: string}, enabled: {type: boolean}}}
+      responses: {'200': {$ref: '#/components/responses/Success'}, '404': {$ref: '#/components/responses/Error'}}
+  /admin/notifications:
+    get:
+      tags: [Governance]
+      summary: Lister les notifications
+      parameters:
+        - {$ref: '#/components/parameters/UserId'}
+        - {$ref: '#/components/parameters/WorkspaceIds'}
+        - {name: unreadOnly, in: query, schema: {type: boolean}}
+      responses: {'200': {$ref: '#/components/responses/Success'}}
+  /admin/notifications/{id}:
+    parameters: [{$ref: '#/components/parameters/Id'}]
+    patch:
+      tags: [Governance]
+      summary: Marquer une notification lue ou non lue
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: {type: object, required: [userId, read], properties: {userId: {type: string}, read: {type: boolean}}}
+      responses: {'200': {$ref: '#/components/responses/Success'}, '404': {$ref: '#/components/responses/Error'}}
+  /admin/notifications/mark-all:
+    post:
+      tags: [Governance]
+      summary: Marquer les notifications accessibles comme lues
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: {type: object, required: [userId, workspaceIds], properties: {userId: {type: string}, workspaceIds: {type: array, maxItems: 100, items: {type: string}}}}
+      responses: {'200': {$ref: '#/components/responses/Success'}}
+  /admin/activity:
+    get:
+      tags: [Governance]
+      summary: Lire le journal d'audit
+      parameters:
+        - {name: workspaceIds, in: query, schema: {type: string}}
+        - {$ref: '#/components/parameters/Page'}
+        - {$ref: '#/components/parameters/PageSize'}
+        - {name: action, in: query, schema: {type: string}}
+        - {name: resourceType, in: query, schema: {type: string}}
+      responses: {'200': {$ref: '#/components/responses/Success'}}
+  /admin/assignments:
+    get:
+      tags: [Governance]
+      summary: Lister les missions
+      parameters:
+        - {$ref: '#/components/parameters/UserId'}
+        - {$ref: '#/components/parameters/WorkspaceIds'}
+        - {name: canSuperviseAll, in: query, required: true, schema: {type: boolean}}
+      responses: {'200': {$ref: '#/components/responses/Success'}}
+    post:
+      tags: [Governance]
+      summary: Créer une mission avec message, notification et audit
+      requestBody: {$ref: '#/components/requestBodies/ActorPayload'}
+      responses: {'201': {$ref: '#/components/responses/Created'}, '400': {$ref: '#/components/responses/Error'}}
+  /admin/assignments/{id}:
+    parameters: [{$ref: '#/components/parameters/Id'}]
+    patch:
+      tags: [Governance]
+      summary: Changer le statut d'une mission
+      requestBody: {$ref: '#/components/requestBodies/ActorPayload'}
+      responses: {'200': {$ref: '#/components/responses/Success'}, '404': {$ref: '#/components/responses/Error'}}
+  /admin/user-update-requests:
+    get:
+      tags: [Governance]
+      summary: Lister les demandes de modification utilisateur
+      responses: {'200': {$ref: '#/components/responses/Success'}}
+    post:
+      tags: [Governance]
+      summary: Créer une demande et notifier le validateur
+      requestBody: {$ref: '#/components/requestBodies/ActorPayload'}
+      responses: {'201': {$ref: '#/components/responses/Created'}, '400': {$ref: '#/components/responses/Error'}}
+  /admin/user-update-requests/{id}/review:
+    parameters: [{$ref: '#/components/parameters/Id'}]
+    post:
+      tags: [Governance]
+      summary: Approuver ou rejeter une demande
+      requestBody: {$ref: '#/components/requestBodies/ActorPayload'}
+      responses: {'200': {$ref: '#/components/responses/Success'}, '404': {$ref: '#/components/responses/Error'}}
+  /admin/internal-admins:
+    get:
+      tags: [Governance]
+      summary: Lister les administrateurs internes
+      parameters: [{name: workspaceId, in: query, schema: {type: string}}]
+      responses: {'200': {$ref: '#/components/responses/Success'}}
+    post:
+      tags: [Governance]
+      summary: Inviter un administrateur interne
+      requestBody: {$ref: '#/components/requestBodies/ActorPayload'}
+      responses: {'201': {$ref: '#/components/responses/Created'}, '409': {$ref: '#/components/responses/Error'}}
+  /admin/internal-admins/{id}/permissions:
+    parameters: [{$ref: '#/components/parameters/Id'}]
+    patch:
+      tags: [Governance]
+      summary: Modifier les permissions d'un administrateur interne
+      requestBody: {$ref: '#/components/requestBodies/ActorPayload'}
+      responses: {'200': {$ref: '#/components/responses/Success'}, '404': {$ref: '#/components/responses/Error'}}
+  /admin/institutions:
+    get:
+      tags: [Institutions]
+      summary: Lister les institutions
+      parameters:
+        - {name: status, in: query, schema: {type: string, enum: [PENDING, VERIFIED, REVISION_REQUIRED, SUSPENDED]}}
+        - {name: type, in: query, schema: {type: string, enum: [SCHOOL, UNIVERSITY, MUSEUM, NATIONAL_PARK, COMMUNITY]}}
+        - {$ref: '#/components/parameters/Search'}
+      responses: {'200': {$ref: '#/components/responses/Success'}}
+  /admin/institutions/{id}/status:
+    parameters: [{$ref: '#/components/parameters/Id'}]
+    patch:
+      tags: [Institutions]
+      summary: Modifier le statut, notifier et auditer
+      requestBody: {$ref: '#/components/requestBodies/ActorPayload'}
+      responses: {'200': {$ref: '#/components/responses/Success'}, '404': {$ref: '#/components/responses/Error'}}
+  /admin/events:
+    get:
+      tags: [Governance]
+      summary: Écouter les invalidations temps réel
+      responses:
+        '200': {description: Flux Server-Sent Events, content: {text/event-stream: {schema: {type: string}}}}
+components:
+  parameters:
+    Id: {name: id, in: path, required: true, schema: {type: string}}
+    Page: {name: page, in: query, schema: {type: integer, minimum: 1, default: 1}}
+    PageSize: {name: pageSize, in: query, schema: {type: integer, minimum: 1, maximum: 100, default: 50}}
+    Status: {name: status, in: query, schema: {$ref: '#/components/schemas/WorkflowStatus'}}
+    WorkspaceId: {name: workspaceId, in: query, schema: {type: string}}
+    WorkspaceIds: {name: workspaceIds, in: query, required: true, schema: {type: string, description: Liste séparée par des virgules}}
+    UserId: {name: userId, in: query, required: true, schema: {type: string}}
+    Search: {name: search, in: query, schema: {type: string, maxLength: 200}}
+    Transition: {name: transition, in: path, required: true, schema: {type: string, enum: [submit, start-review, request-revision, approve, reject, publish, archive]}}
+  schemas:
+    WorkflowStatus: {type: string, enum: [DRAFT, SUBMITTED, UNDER_REVIEW, REVISION_REQUIRED, APPROVED, PUBLISHED, REJECTED, ARCHIVED]}
+    Actor:
+      type: object
+      additionalProperties: false
+      required: [userId, name, role, workspaceId, workspaceName, workspaceType, permissions]
+      properties:
+        userId: {type: string}
+        name: {type: string}
+        role: {type: string}
+        workspaceId: {type: string}
+        workspaceName: {type: string}
+        workspaceType: {type: string, enum: [HERITIA, SCHOOL, UNIVERSITY, MUSEUM, NATIONAL_PARK, COMMUNITY, EXPERT]}
+        permissions: {type: array, items: {type: string}}
+    ActorEnvelope:
+      type: object
+      required: [actor]
+      properties: {actor: {$ref: '#/components/schemas/Actor'}}
+    ApiSuccess:
+      type: object
+      required: [success, data]
+      properties: {success: {const: true}, data: {}, message: {type: string}}
+    ApiError:
+      type: object
+      required: [success, error, requestId]
+      properties:
+        success: {const: false}
+        error: {type: object, required: [message], properties: {code: {type: string}, message: {type: string}, details: {type: array, items: {type: object}}}}
+        requestId: {type: string}
+  requestBodies:
+    CreateResource:
+      required: true
+      content: {application/json: {schema: {type: object, required: [actor, data], properties: {actor: {$ref: '#/components/schemas/Actor'}, data: {type: object, additionalProperties: true}}}}}
+    UpdateResource:
+      required: true
+      content: {application/json: {schema: {type: object, required: [actor, data, version], properties: {actor: {$ref: '#/components/schemas/Actor'}, data: {type: object, additionalProperties: true}, version: {type: integer, minimum: 1}}}}}
+    TransitionBody:
+      required: true
+      content: {application/json: {schema: {type: object, required: [actor], properties: {actor: {$ref: '#/components/schemas/Actor'}, comment: {type: string, maxLength: 10000}, version: {type: integer, minimum: 1}}}}}
+    ActorPayload:
+      required: true
+      content: {application/json: {schema: {allOf: [{$ref: '#/components/schemas/ActorEnvelope'}, {type: object, additionalProperties: true}]}}}
+  responses:
+    Success: {description: Opération réussie, content: {application/json: {schema: {$ref: '#/components/schemas/ApiSuccess'}}}}
+    Created: {description: Ressource créée, content: {application/json: {schema: {$ref: '#/components/schemas/ApiSuccess'}}}}
+    Error: {description: Requête invalide, refusée, absente ou en conflit, content: {application/json: {schema: {$ref: '#/components/schemas/ApiError'}}}}

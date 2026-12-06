@@ -1,0 +1,38 @@
+name: heritia-knowledge
+
+services:
+  postgres:
+    image: pgvector/pgvector:0.8.7-pg18-bookworm
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: ${POSTGRES_DB}
+      POSTGRES_USER: ${POSTGRES_USER}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD}
+    ports:
+      - "${POSTGRES_PORT:-5432}:5432"
+    volumes:
+      # PostgreSQL 18 stocke ses clusters dans un sous-dossier versionné.
+      # Le volume doit donc être monté sur le dossier parent.
+      - heritia-postgres18-data:/var/lib/postgresql
+      - ./docker/init:/docker-entrypoint-initdb.d:ro
+      - ./sql:/opt/heritia/sql:ro
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U $$POSTGRES_USER -d $$POSTGRES_DB"]
+      interval: 5s
+      timeout: 5s
+      retries: 12
+      start_period: 10s
+    security_opt:
+      - no-new-privileges:true
+    networks:
+      heritia-content:
+        aliases:
+          - knowledge-postgres
+
+volumes:
+  heritia-postgres18-data:
+
+networks:
+  heritia-content:
+    name: heritia-content
+

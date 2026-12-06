@@ -1,0 +1,252 @@
+openapi: 3.1.2
+info:
+  title: HERITIA Admin Editorial API
+  version: 0.1.0
+  description: Révisions, revues et publication multicanal des contenus HERITIA.
+  license:
+    name: Propriétaire — HERITIA
+    identifier: LicenseRef-HERITIA-Proprietary
+servers:
+  - url: /
+    description: Même origine que la passerelle Admin
+security:
+  - bearerAuth: []
+tags:
+  - {name: Editorial, description: Éléments et révisions immuables}
+  - {name: Review, description: Décisions de revue}
+  - {name: Publication, description: Affectation des versions approuvées aux canaux}
+paths:
+  /admin/v1/editorial-items:
+    post:
+      tags: [Editorial]
+      summary: Créer un élément éditorial
+      operationId: createEditorialItem
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: {$ref: '#/components/schemas/CreateEditorialItem'}
+      responses:
+        '201':
+          description: Élément créé
+          content: {application/json: {schema: {$ref: '#/components/schemas/EditorialItem'}}}
+        '400': {$ref: '#/components/responses/BadRequest'}
+        '401': {$ref: '#/components/responses/Unauthorized'}
+        '403': {$ref: '#/components/responses/Forbidden'}
+        '409': {$ref: '#/components/responses/Conflict'}
+  /admin/v1/editorial-items/{externalId}:
+    get:
+      tags: [Editorial]
+      summary: Lire un élément et ses versions
+      operationId: getEditorialItem
+      parameters:
+        - {name: externalId, in: path, required: true, schema: {type: string}}
+      responses:
+        '200':
+          description: Élément éditorial
+          content: {application/json: {schema: {$ref: '#/components/schemas/EditorialItemDetail'}}}
+        '401': {$ref: '#/components/responses/Unauthorized'}
+        '403': {$ref: '#/components/responses/Forbidden'}
+        '404': {$ref: '#/components/responses/NotFound'}
+  /admin/v1/editorial-items/{externalId}/revisions:
+    post:
+      tags: [Editorial]
+      summary: Créer une révision de travail
+      operationId: createContentRevision
+      parameters:
+        - {name: externalId, in: path, required: true, schema: {type: string}}
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: {$ref: '#/components/schemas/CreateRevision'}
+      responses:
+        '201':
+          description: Révision créée
+          content: {application/json: {schema: {$ref: '#/components/schemas/ContentRevision'}}}
+        '400': {$ref: '#/components/responses/BadRequest'}
+        '401': {$ref: '#/components/responses/Unauthorized'}
+        '403': {$ref: '#/components/responses/Forbidden'}
+        '404': {$ref: '#/components/responses/NotFound'}
+        '409': {$ref: '#/components/responses/Conflict'}
+  /admin/v1/revisions/{externalId}/submit:
+    post:
+      tags: [Editorial]
+      summary: Soumettre une révision à la revue
+      operationId: submitRevision
+      parameters:
+        - {name: externalId, in: path, required: true, schema: {type: string}}
+      responses:
+        '200':
+          description: Révision soumise et verrouillée
+          content: {application/json: {schema: {$ref: '#/components/schemas/ContentRevision'}}}
+        '400': {$ref: '#/components/responses/BadRequest'}
+        '401': {$ref: '#/components/responses/Unauthorized'}
+        '403': {$ref: '#/components/responses/Forbidden'}
+        '404': {$ref: '#/components/responses/NotFound'}
+        '409': {$ref: '#/components/responses/Conflict'}
+  /admin/v1/revisions/{externalId}/reviews:
+    post:
+      tags: [Review]
+      summary: Enregistrer une décision de revue
+      operationId: reviewRevision
+      parameters:
+        - {name: externalId, in: path, required: true, schema: {type: string}}
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: {$ref: '#/components/schemas/ReviewRequest'}
+      responses:
+        '201':
+          description: Décision enregistrée
+          content: {application/json: {schema: {$ref: '#/components/schemas/Review'}}}
+        '400': {$ref: '#/components/responses/BadRequest'}
+        '401': {$ref: '#/components/responses/Unauthorized'}
+        '403': {$ref: '#/components/responses/Forbidden'}
+        '404': {$ref: '#/components/responses/NotFound'}
+        '409': {$ref: '#/components/responses/Conflict'}
+  /admin/v1/publications:
+    put:
+      tags: [Publication]
+      summary: Publier une révision approuvée sur un canal
+      operationId: publishRevision
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: {$ref: '#/components/schemas/PublishRequest'}
+      responses:
+        '200':
+          description: Canal mis à jour atomiquement
+          content: {application/json: {schema: {$ref: '#/components/schemas/Publication'}}}
+        '400': {$ref: '#/components/responses/BadRequest'}
+        '401': {$ref: '#/components/responses/Unauthorized'}
+        '403': {$ref: '#/components/responses/Forbidden'}
+        '404': {$ref: '#/components/responses/NotFound'}
+        '409': {$ref: '#/components/responses/Conflict'}
+  /admin/v1/publications/{itemExternalId}/{channel}:
+    delete:
+      tags: [Publication]
+      summary: Dépublier un élément d'un canal
+      operationId: unpublishItem
+      parameters:
+        - {name: itemExternalId, in: path, required: true, schema: {type: string}}
+        - {name: channel, in: path, required: true, schema: {$ref: '#/components/schemas/PublicationChannel'}}
+      responses:
+        '204': {description: "Canal dépublié, historique conservé"}
+        '401': {$ref: '#/components/responses/Unauthorized'}
+        '403': {$ref: '#/components/responses/Forbidden'}
+        '404': {$ref: '#/components/responses/NotFound'}
+components:
+  securitySchemes:
+    bearerAuth: {type: http, scheme: bearer, bearerFormat: JWT}
+  responses:
+    BadRequest: {description: Payload ou transition invalide, content: {application/json: {schema: {$ref: '#/components/schemas/Error'}}}}
+    Unauthorized: {description: Authentification requise, content: {application/json: {schema: {$ref: '#/components/schemas/Error'}}}}
+    Forbidden: {description: Rôle Admin insuffisant, content: {application/json: {schema: {$ref: '#/components/schemas/Error'}}}}
+    NotFound: {description: Ressource absente, content: {application/json: {schema: {$ref: '#/components/schemas/Error'}}}}
+    Conflict: {description: "Version, état ou identifiant en conflit", content: {application/json: {schema: {$ref: '#/components/schemas/Error'}}}}
+  schemas:
+    ContentType:
+      type: string
+      enum: [KNOWLEDGE_NODE, SOURCE, QUIZ, EXPERIENCE, GUARDIAN_CARD, MEDIA]
+    RevisionOrigin:
+      type: string
+      enum: [GIT_IMPORT, ADMIN_EDITOR]
+    WorkflowStatus:
+      type: string
+      enum: [DRAFT, SUBMITTED, IN_REVIEW, CHANGES_REQUESTED, APPROVED, SCHEDULED, PUBLISHED, REJECTED, WITHDRAWN, ARCHIVED]
+    PublicationChannel:
+      type: string
+      enum: [WEB, GUARDIAN, GAMEPLAY, ADMIN_PREVIEW]
+    CreateEditorialItem:
+      type: object
+      additionalProperties: false
+      required: [externalId, contentType, targetExternalId, title, locale]
+      properties:
+        externalId: {type: string}
+        contentType: {$ref: '#/components/schemas/ContentType'}
+        targetExternalId: {type: string}
+        title: {type: string, minLength: 1}
+        locale: {type: string, default: fr-CD}
+    EditorialItem:
+      allOf:
+        - {$ref: '#/components/schemas/CreateEditorialItem'}
+        - type: object
+          required: [latestVersion]
+          properties:
+            latestVersion: {type: integer, minimum: 0}
+            updatedAt: {type: string, format: date-time}
+    EditorialItemDetail:
+      allOf:
+        - {$ref: '#/components/schemas/EditorialItem'}
+        - type: object
+          properties:
+            revisions: {type: array, items: {$ref: '#/components/schemas/ContentRevision'}}
+            publications: {type: array, items: {$ref: '#/components/schemas/Publication'}}
+    CreateRevision:
+      type: object
+      additionalProperties: false
+      required: [origin, schemaVersion, payload]
+      properties:
+        origin: {$ref: '#/components/schemas/RevisionOrigin'}
+        schemaVersion: {type: string}
+        sourceRevision: {type: string}
+        payload: {type: object, additionalProperties: true}
+    ContentRevision:
+      type: object
+      required: [externalId, itemExternalId, version, origin, status, schemaVersion, checksum, createdAt]
+      properties:
+        externalId: {type: string}
+        itemExternalId: {type: string}
+        version: {type: integer, minimum: 1}
+        origin: {$ref: '#/components/schemas/RevisionOrigin'}
+        status: {$ref: '#/components/schemas/WorkflowStatus'}
+        schemaVersion: {type: string}
+        checksum: {type: string, pattern: '^[a-f0-9]{64}$'}
+        sourceRevision: {type: string}
+        payload: {type: object, additionalProperties: true}
+        createdAt: {type: string, format: date-time}
+    ReviewRequest:
+      type: object
+      additionalProperties: false
+      required: [decision]
+      properties:
+        decision: {type: string, enum: [APPROVE, REQUEST_CHANGES, REJECT]}
+        comment: {type: string, maxLength: 5000}
+    Review:
+      type: object
+      required: [revisionExternalId, decision, reviewerSubject, createdAt]
+      properties:
+        revisionExternalId: {type: string}
+        decision: {type: string, enum: [APPROVE, REQUEST_CHANGES, REJECT]}
+        reviewerSubject: {type: string}
+        comment: {type: string}
+        createdAt: {type: string, format: date-time}
+    PublishRequest:
+      type: object
+      additionalProperties: false
+      required: [itemExternalId, revisionExternalId, channel]
+      properties:
+        itemExternalId: {type: string}
+        revisionExternalId: {type: string}
+        channel: {$ref: '#/components/schemas/PublicationChannel'}
+        scheduledFor: {type: string, format: date-time}
+    Publication:
+      type: object
+      required: [itemExternalId, revisionExternalId, channel, publishedAt]
+      properties:
+        itemExternalId: {type: string}
+        revisionExternalId: {type: string}
+        channel: {$ref: '#/components/schemas/PublicationChannel'}
+        publishedAt: {type: string, format: date-time}
+        scheduledFor: {type: string, format: date-time}
+    Error:
+      type: object
+      required: [code, message, requestId]
+      properties:
+        code: {type: string}
+        message: {type: string}
+        requestId: {type: string}
+

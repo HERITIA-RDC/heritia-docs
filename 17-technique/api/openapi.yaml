@@ -1,0 +1,304 @@
+openapi: 3.1.2
+info:
+  title: HERITIA Knowledge API
+  version: 0.1.0
+  description: API de lecture des connaissances, citations et relations validées de HERITIA.
+  license:
+    name: Propriétaire — HERITIA
+    identifier: LicenseRef-HERITIA-Proprietary
+servers:
+  - url: /
+    description: Même origine que le client ou la passerelle API
+security:
+  - bearerAuth: []
+paths:
+  /health:
+    get:
+      summary: Vérifier la disponibilité du service
+      operationId: getHealth
+      security: []
+      responses:
+        '200':
+          description: Service disponible
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [status]
+                properties:
+                  status: {type: string, const: ok}
+                  contentRevision: {type: string}
+        '429':
+          description: Limite de débit dépassée
+  /v1/subjects:
+    get:
+      summary: Lister les sujets publiables
+      operationId: listSubjects
+      parameters:
+        - {name: type, in: query, schema: {$ref: '#/components/schemas/NodeType'}}
+        - {name: status, in: query, schema: {$ref: '#/components/schemas/PublicationStatus'}}
+        - {name: period, in: query, schema: {type: string}}
+        - {name: place, in: query, schema: {type: string}}
+        - {name: cursor, in: query, schema: {type: string}}
+        - {name: limit, in: query, schema: {type: integer, minimum: 1, maximum: 100, default: 20}}
+      responses:
+        '200':
+          description: Page de sujets
+          content:
+            application/json:
+              schema: {$ref: '#/components/schemas/SubjectPage'}
+        '401': {$ref: '#/components/responses/Unauthorized'}
+  /v1/subjects/{slug}:
+    get:
+      summary: Lire une fiche de connaissance
+      operationId: getSubject
+      parameters:
+        - {name: slug, in: path, required: true, schema: {type: string}}
+        - name: include
+          in: query
+          schema:
+            type: array
+            items: {type: string, enum: [claims, citations, relations, heritage, experiences]}
+          style: form
+          explode: false
+      responses:
+        '200':
+          description: Sujet publiable et sa provenance
+          content:
+            application/json:
+              schema: {$ref: '#/components/schemas/Subject'}
+        '401': {$ref: '#/components/responses/Unauthorized'}
+        '404': {$ref: '#/components/responses/NotFound'}
+  /v1/search:
+    get:
+      summary: Rechercher dans les connaissances autorisées
+      operationId: searchKnowledge
+      parameters:
+        - {name: q, in: query, required: true, schema: {type: string, minLength: 2, maxLength: 300}}
+        - {name: status, in: query, schema: {$ref: '#/components/schemas/PublicationStatus'}}
+        - {name: type, in: query, schema: {$ref: '#/components/schemas/NodeType'}}
+        - {name: cursor, in: query, schema: {type: string}}
+        - {name: limit, in: query, schema: {type: integer, minimum: 1, maximum: 50, default: 20}}
+      responses:
+        '200':
+          description: Résultats textuels et sémantiques filtrés par statut
+          content:
+            application/json:
+              schema: {$ref: '#/components/schemas/SearchPage'}
+        '400': {$ref: '#/components/responses/BadRequest'}
+        '401': {$ref: '#/components/responses/Unauthorized'}
+  /v1/graph/nodes/{externalId}/neighbors:
+    get:
+      summary: Explorer les relations d'un nœud
+      operationId: getNeighbors
+      parameters:
+        - {name: externalId, in: path, required: true, schema: {type: string}}
+        - {name: depth, in: query, schema: {type: integer, minimum: 1, maximum: 2, default: 1}}
+        - {name: relationType, in: query, schema: {type: string}}
+      responses:
+        '200':
+          description: Sous-graphe cité
+          content:
+            application/json:
+              schema: {$ref: '#/components/schemas/GraphResult'}
+        '401': {$ref: '#/components/responses/Unauthorized'}
+        '404': {$ref: '#/components/responses/NotFound'}
+  /v1/sources/{externalId}:
+    get:
+      summary: Lire les métadonnées publiques d'une source
+      operationId: getSource
+      parameters:
+        - {name: externalId, in: path, required: true, schema: {type: string}}
+      responses:
+        '200':
+          description: Métadonnées publiques d'une source
+          content:
+            application/json:
+              schema: {$ref: '#/components/schemas/Source'}
+        '401': {$ref: '#/components/responses/Unauthorized'}
+        '404': {$ref: '#/components/responses/NotFound'}
+  /v1/guardian/context:
+    post:
+      summary: Construire un contexte cité pour le Gardien
+      operationId: buildGuardianContext
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/GuardianContextRequest'
+      responses:
+        '200':
+          description: Contexte borné, cité et sensible aux incertitudes
+          content:
+            application/json:
+              schema: {$ref: '#/components/schemas/GuardianContext'}
+        '400': {$ref: '#/components/responses/BadRequest'}
+        '401': {$ref: '#/components/responses/Unauthorized'}
+        '403':
+          description: Jeton sans audience Gardien
+components:
+  securitySchemes:
+    bearerAuth:
+      type: http
+      scheme: bearer
+      bearerFormat: JWT
+  responses:
+    BadRequest:
+      description: Requête invalide
+      content: {application/json: {schema: {$ref: '#/components/schemas/Error'}}}
+    Unauthorized:
+      description: Authentification requise
+      content: {application/json: {schema: {$ref: '#/components/schemas/Error'}}}
+    NotFound:
+      description: Ressource absente ou non visible
+      content: {application/json: {schema: {$ref: '#/components/schemas/Error'}}}
+  schemas:
+    PublicationStatus:
+      type: string
+      enum: [DRAFT, NEEDS_REVIEW, VERIFIED, CONTESTED, ARCHIVED]
+    NodeType:
+      type: string
+      enum: [TOPIC, PERSON, PLACE, ORGANIZATION, EVENT, PERIOD, LANGUAGE, HERITAGE_ITEM, PRACTICE, CONCEPT, MOVEMENT, POLITICAL_ENTITY]
+    ClaimKind:
+      type: string
+      enum: [FACT, INTERPRETATION, TESTIMONY, HYPOTHESIS, APPROXIMATE_DATE, CONTRADICTION, UNKNOWN, NEEDS_VERIFICATION]
+    Confidence:
+      type: string
+      enum: [LOW, MEDIUM, HIGH]
+    Citation:
+      type: object
+      required: [sourceId, sourceTitle, locator]
+      properties:
+        sourceId: {type: string}
+        sourceTitle: {type: string}
+        locator: {type: string}
+        note: {type: string}
+    Claim:
+      type: object
+      required: [id, kind, text, confidence, status, citations]
+      properties:
+        id: {type: string}
+        kind: {$ref: '#/components/schemas/ClaimKind'}
+        text: {type: string}
+        confidence: {$ref: '#/components/schemas/Confidence'}
+        status: {$ref: '#/components/schemas/PublicationStatus'}
+        citations:
+          type: array
+          items: {$ref: '#/components/schemas/Citation'}
+    Relation:
+      type: object
+      required: [id, sourceId, type, targetId, confidence, status]
+      properties:
+        id: {type: string}
+        sourceId: {type: string}
+        type: {type: string}
+        targetId: {type: string}
+        confidence: {$ref: '#/components/schemas/Confidence'}
+        status: {$ref: '#/components/schemas/PublicationStatus'}
+        citations:
+          type: array
+          items: {$ref: '#/components/schemas/Citation'}
+    ContentBlock:
+      type: object
+      required: [key, title, order, body]
+      properties:
+        key: {type: string}
+        title: {type: string}
+        order: {type: integer}
+        body: {type: string}
+    SubjectSummary:
+      type: object
+      required: [id, slug, type, title, status]
+      properties:
+        id: {type: string}
+        slug: {type: string}
+        type: {$ref: '#/components/schemas/NodeType'}
+        title: {type: string}
+        summary: {type: string}
+        status: {$ref: '#/components/schemas/PublicationStatus'}
+        contentRevision: {type: string}
+    Subject:
+      allOf:
+        - {$ref: '#/components/schemas/SubjectSummary'}
+        - type: object
+          properties:
+            blocks: {type: array, items: {$ref: '#/components/schemas/ContentBlock'}}
+            claims: {type: array, items: {$ref: '#/components/schemas/Claim'}}
+            relations: {type: array, items: {$ref: '#/components/schemas/Relation'}}
+    SubjectPage:
+      type: object
+      required: [items]
+      properties:
+        items: {type: array, items: {$ref: '#/components/schemas/SubjectSummary'}}
+        nextCursor: {type: string}
+    SearchHit:
+      type: object
+      required: [subject, score, matchedBy]
+      properties:
+        subject: {$ref: '#/components/schemas/SubjectSummary'}
+        excerpt: {type: string}
+        score: {type: number, minimum: 0}
+        matchedBy: {type: array, items: {type: string, enum: [text, semantic, relation]}}
+    SearchPage:
+      type: object
+      required: [items]
+      properties:
+        items: {type: array, items: {$ref: '#/components/schemas/SearchHit'}}
+        nextCursor: {type: string}
+    GraphResult:
+      type: object
+      required: [nodes, edges]
+      properties:
+        nodes: {type: array, items: {$ref: '#/components/schemas/SubjectSummary'}}
+        edges: {type: array, items: {$ref: '#/components/schemas/Relation'}}
+    Source:
+      type: object
+      required: [id, type, title, status]
+      properties:
+        id: {type: string}
+        type: {type: string}
+        title: {type: string}
+        creators: {type: array, items: {type: string}}
+        publishedYear: {type: integer}
+        publisher: {type: string}
+        canonicalUrl: {type: string, format: uri}
+        status: {type: string}
+        reliabilityNote: {type: string}
+    GuardianContextRequest:
+      type: object
+      required: [question]
+      properties:
+        question: {type: string, minLength: 2, maxLength: 1000}
+        locale: {type: string, default: fr-CD}
+        subjectSlugs: {type: array, maxItems: 20, items: {type: string}}
+        includeContested: {type: boolean, default: true}
+        maxClaims: {type: integer, minimum: 1, maximum: 50, default: 12}
+    GuardianContext:
+      type: object
+      required: [contentRevision, claims, cautions, presentation]
+      properties:
+        contentRevision: {type: string}
+        subjects: {type: array, items: {$ref: '#/components/schemas/SubjectSummary'}}
+        claims: {type: array, items: {$ref: '#/components/schemas/Claim'}}
+        contradictions: {type: array, items: {$ref: '#/components/schemas/Claim'}}
+        cautions: {type: array, items: {type: string}}
+        presentation: {$ref: '#/components/schemas/GuardianPresentation'}
+    GuardianPresentation:
+      type: object
+      required: [displayMode, displayOrder, showSources, showConfidence, showContradictions, fallbackMessage]
+      properties:
+        displayMode: {type: string, enum: [EXPLANATORY, STORY_GUIDE, QUIZ_COACH, SOURCE_COMPARISON]}
+        displayOrder: {type: array, items: {type: string}}
+        showSources: {type: boolean}
+        showConfidence: {type: boolean}
+        showContradictions: {type: boolean}
+        fallbackMessage: {type: string}
+    Error:
+      type: object
+      required: [code, message, requestId]
+      properties:
+        code: {type: string}
+        message: {type: string}
+        requestId: {type: string}
+

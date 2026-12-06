@@ -1,0 +1,69 @@
+{
+  "schemaVersion": "1.0.0",
+  "externalId": "QUIZ-EIC-FORMATION-001",
+  "slug": "eic-formation-et-representations",
+  "subjectId": "KN-ETAT-INDEPENDANT-CONGO",
+  "title": "Formation et représentations de l'État indépendant du Congo",
+  "description": "Comprendre la construction institutionnelle et les limites d'une représentation cartographique.",
+  "locale": "fr-CD",
+  "status": "NEEDS_REVIEW",
+  "passingScorePercent": 70,
+  "progression": {
+    "baseXp": 35,
+    "firstPassBonusXp": 25,
+    "maxRepeatXp": 5,
+    "masteryTags": ["etat-independant-du-congo", "colonisation", "cartographie"]
+  },
+  "prerequisiteQuizIds": [],
+  "learningObjectives": [
+    "Identifier des étapes institutionnelles de 1885.",
+    "Comprendre que les populations n'ont pas participé aux négociations frontalières.",
+    "Interpréter une carte selon sa date de publication."
+  ],
+  "questions": [
+    {
+      "externalId": "QST-EIC-001",
+      "type": "SINGLE_CHOICE",
+      "prompt": "Selon Ndaywel, quel document fixe l'appellation « État indépendant du Congo » ?",
+      "difficulty": 2,
+      "points": 10,
+      "claimIds": ["CLM-EIC-001"],
+      "sourceIds": ["SRC-NDAYWEL-2012-HISTOIRE-CONGO"],
+      "options": [
+        {"id": "a", "text": "La déclaration de neutralité du 1er août 1885", "isCorrect": true, "feedback": "Oui. C'est le repère donné par Ndaywel."},
+        {"id": "b", "text": "La carte de Jules Lebègue de 1910", "isCorrect": false, "feedback": "Cette carte est postérieure à la période de formation."},
+        {"id": "c", "text": "Le décret de subdivision du 1er août 1888", "isCorrect": false, "feedback": "Ce décret concerne l'organisation administrative en districts."}
+      ],
+      "explanation": "Le dossier attribue ce repère à la déclaration de neutralité du 1er août 1885."
+    },
+    {
+      "externalId": "QST-EIC-002",
+      "type": "TRUE_FALSE",
+      "prompt": "Les populations concernées ont participé à la négociation des frontières de l'EIC.",
+      "difficulty": 2,
+      "points": 10,
+      "claimIds": ["CLM-EIC-003", "CLM-EIC-004"],
+      "sourceIds": ["SRC-NDAYWEL-2012-HISTOIRE-CONGO"],
+      "options": [
+        {"id": "vrai", "text": "Vrai", "isCorrect": false, "feedback": "Ndaywel souligne au contraire leur absence de ces tractations."},
+        {"id": "faux", "text": "Faux", "isCorrect": true, "feedback": "Exact. Les frontières résultent de négociations entre puissances européennes."}
+      ],
+      "explanation": "La reconnaissance diplomatique d'un territoire ne signifie pas le consentement des populations concernées."
+    },
+    {
+      "externalId": "QST-EIC-003",
+      "type": "SINGLE_CHOICE",
+      "prompt": "Pourquoi la carte attribuée à Jules Lebègue doit-elle être interprétée avec prudence pour étudier l'EIC ?",
+      "difficulty": 2,
+      "points": 15,
+      "claimIds": ["CLM-EIC-007"],
+      "sourceIds": ["SRC-LEBEGUE-1910-CARTE-EIC"],
+      "options": [
+        {"id": "a", "text": "Elle a été publiée en 1910, après la fin de l'EIC", "isCorrect": true, "feedback": "Oui. Sa date fait partie de son interprétation."},
+        {"id": "b", "text": "Elle ne représente aucun territoire", "isCorrect": false, "feedback": "La notice décrit bien une carte territoriale."},
+        {"id": "c", "text": "Elle est nécessairement fausse parce qu'elle est ancienne", "isCorrect": false, "feedback": "Une carte ancienne est une source à contextualiser, pas à rejeter automatiquement."}
+      ],
+      "explanation": "Une carte publiée après la période étudiée reste utile, mais ne peut être traitée comme une photographie exacte de chaque moment antérieur."
+    }
+  ]
+}
