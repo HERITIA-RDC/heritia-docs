@@ -789,9 +789,21 @@ Les relations donnent vie à la mémoire.
 Le Gardien guide à travers la mémoire.
 L'aventure permet de la découvrir.
 
-# Statut
+## Licence
 
-Repository en développement.
+Ce projet est protégé par la **HERITIA Proprietary Software License (HPSL 1.0)**.
+
+Le code source est publiquement accessible à des fins de consultation et de transparence. HERITIA demeure un logiciel propriétaire et ne constitue pas un projet Open Source.
+
+Toute réutilisation ou exploitation du code propriétaire, en dehors des permissions expressément accordées, nécessite une autorisation écrite du titulaire des droits.
+
+Les contributions officielles sont réservées aux collaborateurs invités ou autorisés par HERITIA.
+
+Pour plus d'informations, veuillez consulter le fichier [LICENSE.md](./LICENSE.md).
+
+Pour toute demande d'autorisation ou de partenariat : [contact@heritia.org](mailto:contact@heritia.org).
+
+**Copyright © 2026 HERITIA. Tous droits réservés.**
 
 La structure et les règles documentaires sont progressivement établies afin d'assurer une base cohérente, fiable et évolutive pour l'ensemble du projet HERITIA.
 
