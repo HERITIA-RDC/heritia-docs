@@ -22,11 +22,13 @@ heritia-api (Express, Zod, Prisma)
 PostgreSQL
 ```
 
-Les modules Authentification et Joueurs restent volontairement simulés dans
-`heritia-admin`. Le contexte métier de démonstration est transmis à l'API dans
-`actor`; il ne constitue pas une preuve d'identité. En production, l'API devra
-construire ce contexte à partir d'un jeton signé et ignorer les identités ou
-permissions envoyées par le navigateur.
+Ce texte décrit le premier raccordement Admin. Il ne constitue plus un état
+actuel des modules Authentification et Joueurs. L'API emploie désormais un
+jeton pour les routes administratives protégées et construit le contexte de
+l'acteur côté serveur. La route `/admin/players` lit encore des enregistrements
+génériques, sans relation d'affiliation joueur normalisée. Le contrat métier
+et les écarts à résoudre sont détaillés dans
+[`utilisateurs-joueurs-affiliations.md`](./utilisateurs-joueurs-affiliations.md).
 
 | Dépôt | Responsabilité actuelle |
 |---|---|

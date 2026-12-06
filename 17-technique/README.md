@@ -16,6 +16,7 @@ Le site et le Gardien ne modifient jamais directement un contenu publié. Une co
 
 ## Contenu
 
+- [`reliability/README.md`](reliability/README.md) — architecture effective, incidents, exploitation et plan de validation de la stabilité ;
 - [`architecture.md`](architecture.md) — frontières, flux, sécurité et responsabilités ;
 - [`ingestion/content-contract.md`](ingestion/content-contract.md) — contrat entre Markdown et base ;
 - [`ingestion/entree-depuis-le-depot.md`](ingestion/entree-depuis-le-depot.md) — guide détaillé des deux entrées éditoriales : dépôt Git et HERITIA Admin ;
@@ -26,6 +27,7 @@ Le site et le Gardien ne modifient jamais directement un contenu publié. Une co
 - [`api/central-content-integration.md`](api/central-content-integration.md) — chaîne effective Admin → base Docs → API publique → Web ;
 - [`api/admin-data-openapi.yaml`](api/admin-data-openapi.yaml) — contrat OpenAPI réellement consommé par `heritia-admin` ;
 - [`api/gameplay-openapi.yaml`](api/gameplay-openapi.yaml) — quiz, tentatives et progression des joueurs ;
+- [`api/utilisateurs-joueurs-affiliations.md`](api/utilisateurs-joueurs-affiliations.md) — contrat métier des comptes Web, affiliations, vérifications, communications et écarts d'intégration constatés ;
 - [`api/examples.md`](api/examples.md) — appels pour le Web et le Gardien ;
 - [`quiz/quiz.schema.json`](quiz/quiz.schema.json) — contrat des quiz sourcés ;
 - [`database/prisma/schema.prisma`](database/prisma/schema.prisma) — modèle relationnel et graphe ;

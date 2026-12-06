@@ -495,6 +495,8 @@ Les deux chemins d'entrée — depuis les fichiers de ce dépôt et depuis HERIT
 
 Le démarrage local complet de PostgreSQL, Docker et Prisma est documenté dans [`17-technique/database/DEMARRAGE-LOCAL.md`](17-technique/database/DEMARRAGE-LOCAL.md).
 
+Le contrat métier des comptes Web, des joueurs et des affiliations institutionnelles est documenté dans [`17-technique/api/utilisateurs-joueurs-affiliations.md`](17-technique/api/utilisateurs-joueurs-affiliations.md).
+
 Structure d'un sujet
 
 Chaque sujet de recherche important doit suivre une structure cohérente.
